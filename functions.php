@@ -47,3 +47,10 @@ function university_theme_assets() {
 add_action('wp_enqueue_scripts', 'university_theme_assets');
 
 /*--------- Enqueue Styles End ---------*/
+
+
+/*--------- Theme Includes Start ---------*/
+
+require_once get_template_directory() . '/inc/post-types.php';
+
+/*--------- Theme Includes End ---------*/
