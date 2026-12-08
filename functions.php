@@ -52,6 +52,9 @@ add_action('wp_enqueue_scripts', 'university_theme_assets');
 /*--------- Theme Includes Start ---------*/
 
 require_once get_template_directory() . '/inc/post-types.php';
+
 require_once get_template_directory() . '/inc/custom-fields.php';
+
+require_once get_template_directory() . '/inc/routing.php';
 
 /*--------- Theme Includes End ---------*/
