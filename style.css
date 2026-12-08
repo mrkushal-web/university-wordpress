@@ -1,0 +1,77 @@
+/*
+Theme Name: University Theme
+Author: Kushal Mukherjee
+Author URI: https://mrkushal-web.github.io/portfolio/
+Description: Custom university WordPress theme developed for the TPOTS practical assessment.
+Version: 1.0.0
+Text Domain: university-theme
+Requires at least: 6.5
+*/
+
+/*--------- Global CSS Start ---------*/
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    color: #101d2e;
+    background-color: #ffffff;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+a {
+    text-decoration: none;
+}
+
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+}
+
+/*--------- Global CSS End ---------*/
+
+/*--------- Common Layout Start ---------*/
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.site_header {
+    background-color: #101d2e;
+    padding: 20px 0;
+}
+
+.site_header a {
+    color: #ffffff;
+}
+
+.welcome_section {
+    padding: 100px 0;
+    text-align: center;
+    background-color: #d4e1e5;
+}
+
+.site_footer {
+    background-color: #101d2e;
+    color: #ffffff;
+    padding: 30px 0;
+    text-align: center;
+}
+
+.site_footer a {
+    color: #ffffff;
+}
+
+/*--------- Common Layout End ---------*/
