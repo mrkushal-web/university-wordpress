@@ -1,0 +1,128 @@
+/*--------- Program Admin Panel Start ---------*/
+
+.program_fields {
+    width: 100%;
+    font-size: 13px;
+
+    .program_field {
+        margin-bottom: 18px;
+
+        label,
+        .field_label {
+            display: block;
+            font-weight: 600;
+            color: #101d2e;
+            margin-bottom: 8px;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccd5df;
+            border-radius: 6px;
+            background: #ffffff;
+            box-shadow: none;
+            box-sizing: border-box;
+
+            &:focus {
+                border-color: #2271b1;
+                outline: 1px solid #2271b1;
+            }
+        }
+    }
+
+    .empty_sections {
+        padding: 15px;
+        background: #f1f5f9;
+        border-radius: 6px;
+        text-align: center;
+        color: #64748b;
+    }
+
+    .program_section {
+        border: 1px solid #dce3ea;
+        border-radius: 8px;
+        overflow: hidden;
+        margin-bottom: 15px;
+        background: #ffffff;
+    }
+
+    .section_header {
+        background: #edf2f7;
+        padding: 12px;
+
+        strong {
+            display: block;
+            margin-bottom: 10px;
+            overflow-wrap: anywhere;
+        }
+    }
+
+    .section_actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+
+        button {
+            background: #ffffff;
+            border: 1px solid #ccd5df;
+            border-radius: 4px;
+            padding: 5px 8px;
+            cursor: pointer;
+
+            &:disabled {
+                opacity: 0.4;
+                cursor: not-allowed;
+            }
+        }
+    }
+
+    .section_body {
+        padding: 12px;
+    }
+
+    .remove_section {
+        color: #b91c1c;
+        cursor: pointer;
+    }
+
+    .media_button {
+        width: 100%;
+        padding: 12px;
+        background: #f8fafc;
+        border: 1px dashed #94a3b8;
+        border-radius: 6px;
+        color: #2271b1;
+        cursor: pointer;
+    }
+
+    .selected_image {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 10px;
+        align-items: center;
+    }
+
+    .add_section {
+        width: 100%;
+        background: #0c2c3e;
+        color: #ffffff;
+        border: none;
+        border-radius: 6px;
+        padding: 12px;
+        cursor: pointer;
+
+        &:hover {
+            background: #16465e;
+        }
+    }
+
+    button:focus-visible {
+        outline: 2px solid #2271b1;
+        outline-offset: 2px;
+    }
+}
+
+/*--------- Program Admin Panel End ---------*/
