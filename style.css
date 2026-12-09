@@ -2602,3 +2602,83 @@ body.lead_popup_open {
     .programme_shared_card h3 { font-size: 21px; }
 }
 /*--------- Programme Filter and Shared Card End ---------*/
+
+
+/*--------- Programme CTA Section Start ---------*/
+
+.single_programme .programme_cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+    margin: 0 0 35px;
+}
+
+.single_programme .programme_cta_apply,
+.single_programme .programme_cta_enquire {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 12px 28px;
+    border: 2px solid transparent;
+    border-radius: 50px;
+    font-family: inherit;
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.4;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.single_programme .programme_cta_apply {
+    background-color: var(--primary-color);
+    color: var(--secondary-color);
+}
+
+.single_programme .programme_cta_enquire {
+    background-color: var(--white-color);
+    border-color: var(--dark-teal);
+    color: var(--dark-teal);
+}
+
+.single_programme .programme_cta_apply:hover,
+.single_programme .programme_cta_enquire:hover {
+    background-color: var(--dark-teal);
+    color: var(--white-color);
+}
+
+.single_programme .programme_cta a:focus-visible,
+.single_programme .programme_cta button:focus-visible {
+    outline: 2px solid var(--dark-teal);
+    outline-offset: 4px;
+}
+
+@media (max-width: 575px) {
+
+    .single_programme .programme_cta {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+    }
+
+    .single_programme .programme_cta_apply,
+    .single_programme .programme_cta_enquire {
+        width: 100%;
+        font-size: 16px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .single_programme .programme_cta_apply,
+    .single_programme .programme_cta_enquire {
+        transition: none;
+    }
+
+}
+
+/*--------- Programme CTA Section End ---------*/

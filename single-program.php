@@ -103,6 +103,37 @@
                 </div>
 
 
+                <!--------- Programme CTA Section Start --------->
+
+                <div class="programme_cta" data-wp-interactive="university" <?php echo wp_interactivity_data_wp_context(array('isMenuOpen' => false)); ?>>
+
+                    <a href="#lead_popup"
+                       class="programme_cta_apply"
+                       data-wp-on--click="actions.openLeadPopup"
+                       aria-haspopup="dialog"
+                       aria-controls="lead_popup"
+                       data-track="<?php echo program_track_attr('link', 'apply-now', 'programme-overview', 'componentLink'); ?>">
+
+                        Apply Now
+
+                    </a>
+
+                    <button type="button"
+                            class="programme_cta_enquire"
+                            data-wp-on--click="actions.openLeadPopup"
+                            aria-haspopup="dialog"
+                            aria-controls="lead_popup"
+                            data-track="<?php echo program_track_attr('button', 'enquire-now', 'programme-overview', 'componentButton'); ?>">
+
+                        Enquire Now
+
+                    </button>
+
+                </div>
+
+                <!--------- Programme CTA Section End --------->
+
+
                 <?php if (has_excerpt()) { ?>
 
                     <div class="single_programme_intro">
