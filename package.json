@@ -1,0 +1,33 @@
+{
+  "name": "university-theme",
+  "version": "1.0.0",
+  "description": "Custom WordPress University Website – TPOTS Practical Assessment",
+  "main": "index.js",
+  "scripts": {
+    "build": "wp-scripts build src/admin/index.js --output-path=build/admin",
+    "start": "wp-scripts start src/admin/index.js --output-path=build/admin"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mrkushal-web/university-wordpress.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/mrkushal-web/university-wordpress/issues"
+  },
+  "homepage": "https://github.com/mrkushal-web/university-wordpress#readme",
+  "devDependencies": {
+    "@wordpress/scripts": "^37.3.0"
+  },
+  "dependencies": {
+    "@wordpress/block-editor": "^20.2.0",
+    "@wordpress/components": "^45.1.0",
+    "@wordpress/data": "^11.3.0",
+    "@wordpress/editor": "^16.3.0",
+    "@wordpress/element": "^10.3.0",
+    "@wordpress/plugins": "^8.3.0"
+  }
+}
