@@ -4,23 +4,23 @@
 
     <!--------- Hero Slider Section Start --------->
 
-    <section class="hero_slider" aria-label="University highlights">
+    <section class="hero_slider" aria-label="University highlights" data-wp-interactive="university" <?php echo wp_interactivity_data_wp_context(array( 'currentSlide'=> 0, 'totalSlides' => 3, 'isSliderReady' => false )); ?> data-wp-init="callbacks.initSlider" data-wp-on--keydown="actions.handleSliderKeyboard">
 
         <div class="hero_slides" id="hero_slides">
 
-            <div class="hero_slide active">
+            <div class="hero_slide active" <?php echo wp_interactivity_data_wp_context(array( 'slideIndex'=> 0)); ?> data-wp-class--active="state.isActiveSlide" data-wp-bind--aria-hidden="state.slideAriaHidden">
 
                 <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/images/banner-1.webp'); ?>" alt="Mumbai city skyline" width="1764" height="888" fetchpriority="high">
 
             </div>
 
-            <div class="hero_slide" aria-hidden="true">
+            <div class="hero_slide" aria-hidden="true" <?php echo wp_interactivity_data_wp_context(array( 'slideIndex'=> 1)); ?> data-wp-class--active="state.isActiveSlide" data-wp-bind--aria-hidden="state.slideAriaHidden">
 
                 <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/images/banner-2.webp'); ?>" alt="Illustration of a modern university campus" width="1764" height="888">
 
             </div>
 
-            <div class="hero_slide" aria-hidden="true">
+            <div class="hero_slide" aria-hidden="true" <?php echo wp_interactivity_data_wp_context(array( 'slideIndex'=> 2)); ?> data-wp-class--active="state.isActiveSlide" data-wp-bind--aria-hidden="state.slideAriaHidden">
 
                 <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/images/banner-3.webp'); ?>" alt="Illustration of university student life" width="1764" height="888">
 
@@ -49,37 +49,40 @@
 
         </div>
 
-        <button type="button" class="hero_arrow hero_prev" aria-label="Previous slide" aria-controls="hero_slides" hidden>
+        <button type="button" class="hero_arrow hero_prev" aria-label="Previous slide" aria-controls="hero_slides" data-wp-on--click="actions.previousSlide" data-wp-bind--hidden="!context.isSliderReady" hidden>
 
             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path d="M15 5L8 12L15 19" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M15 5L8 12L15 19" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
 
         </button>
 
-        <button type="button" class="hero_arrow hero_next" aria-label="Next slide" aria-controls="hero_slides" hidden>
+        <button type="button" class="hero_arrow hero_next" aria-label="Next slide" aria-controls="hero_slides" data-wp-on--click="actions.nextSlide" data-wp-bind--hidden="!context.isSliderReady" hidden>
 
             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path d="M9 5L16 12L9 19" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M9 5L16 12L9 19" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
 
         </button>
 
-        <div class="hero_pagination" hidden>
+        <div class="hero_pagination" data-wp-bind--hidden="!context.isSliderReady" hidden>
 
-            <button type="button" class="hero_dot active" aria-label="Go to slide 1" aria-current="true"></button>
+            <button type="button" class="hero_dot active" aria-label="Go to slide 1" aria-current="true" <?php echo wp_interactivity_data_wp_context(array( 'slideIndex'=> 0)); ?> data-wp-on--click="actions.selectSlide" data-wp-class--active="state.isActiveSlide" data-wp-bind--aria-current="state.dotAriaCurrent">
+            </button>
 
-            <button type="button" class="hero_dot" aria-label="Go to slide 2"></button>
+            <button type="button" class="hero_dot" aria-label="Go to slide 2" <?php echo wp_interactivity_data_wp_context(array( 'slideIndex'=> 1)); ?> data-wp-on--click="actions.selectSlide" data-wp-class--active="state.isActiveSlide" data-wp-bind--aria-current="state.dotAriaCurrent">
+            </button>
 
-            <button type="button" class="hero_dot" aria-label="Go to slide 3"></button>
+            <button type="button" class="hero_dot" aria-label="Go to slide 3" <?php echo wp_interactivity_data_wp_context(array( 'slideIndex'=> 2)); ?> data-wp-on--click="actions.selectSlide" data-wp-class--active="state.isActiveSlide" data-wp-bind--aria-current="state.dotAriaCurrent">
+            </button>
 
         </div>
 
-        <span class="screen-reader-text hero_status" aria-live="polite"></span>
+        <span class="screen-reader-text hero_status" aria-live="polite" aria-atomic="true" data-wp-text="state.slideStatus">Slide 1 of 3</span>
 
     </section>
 
-        <!--------- Hero Slider Section End --------->
+    <!--------- Hero Slider Section End --------->
 
 
     <!--------- Careers and Employability Section Start --------->

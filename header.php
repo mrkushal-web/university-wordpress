@@ -22,7 +22,7 @@ if (!defined('ABSPATH')) {
 
 <!--------- Header Section Start --------->
 
-<header class="university_header">
+<header class="university_header" data-wp-interactive="university" <?php echo wp_interactivity_data_wp_context(array('isMenuOpen' => false)); ?> data-wp-on-document--click="actions.closeMenuOnOutsideClick" data-wp-on-document--keydown="actions.closeMenuOnEscape" data-wp-on-window--resize="actions.closeMenuOnResize">
 
     <div class="container">
 
@@ -38,7 +38,7 @@ if (!defined('ABSPATH')) {
 
             </div>
 
-            <button type="button" class="mobile_menu_toggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="header_navigation">
+            <button type="button" class="mobile_menu_toggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="header_navigation" data-wp-on--click="actions.toggleMenu" data-wp-bind--aria-expanded="context.isMenuOpen" data-wp-bind--aria-label="state.menuLabel" data-wp-class--active="context.isMenuOpen">
 
                 <span></span>
                 <span></span>
@@ -46,7 +46,7 @@ if (!defined('ABSPATH')) {
 
             </button>
 
-            <div class="header_navigation" id="header_navigation">
+            <div class="header_navigation" id="header_navigation" data-wp-class--active="context.isMenuOpen" data-wp-on--click="actions.closeMenuOnLinkClick">
 
                 <nav class="header_menu" aria-label="Primary navigation">
 
@@ -64,11 +64,11 @@ if (!defined('ABSPATH')) {
 
                 <div class="header_button">
 
-                    <a href="#lead_popup" class="apply_now_btn" data-lead-popup="open">
+                    <button type="button" class="apply_now_btn" data-lead-popup="open" data-wp-on--click="actions.openLeadPopup" aria-haspopup="dialog" aria-controls="lead_popup">
 
                         Apply Now
 
-                    </a>
+                    </button>
 
                 </div>
 

@@ -79,3 +79,25 @@ function university_frontend_scripts() {
 add_action('wp_enqueue_scripts', 'university_frontend_scripts');
 
 /*--------- Frontend JavaScript End ---------*/
+
+
+/*--------- WordPress Interactivity API Start ---------*/
+
+function university_interactivity_scripts() {
+
+    if (file_exists(get_template_directory() . '/assets/js/interactivity.js')) {
+
+        wp_enqueue_script_module(
+            'university-interactivity',
+            get_template_directory_uri() . '/assets/js/interactivity.js',
+            array('@wordpress/interactivity'),
+            filemtime(get_template_directory() . '/assets/js/interactivity.js')
+        );
+
+    }
+
+}
+
+add_action('wp_enqueue_scripts', 'university_interactivity_scripts');
+
+/*--------- WordPress Interactivity API End ---------*/

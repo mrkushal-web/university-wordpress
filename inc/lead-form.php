@@ -6,7 +6,21 @@ if (!defined('ABSPATH')) {
 
 <!--------- Lead Form Popup Start --------->
 
-<dialog class="lead_popup" id="lead_popup" aria-labelledby="lead_popup_title">
+<dialog class="lead_popup"
+        id="lead_popup"
+        aria-labelledby="lead_popup_title"
+        data-wp-interactive="university"
+        <?php echo wp_interactivity_data_wp_context(array(
+            'isFormReady'  => false,
+            'isSubmitting' => false,
+            'isSuccess'    => false,
+            'formMessage'  => '',
+            'messageType'  => ''
+        )); ?>
+        data-wp-init="callbacks.initLeadForm"
+        data-wp-on--click="actions.closeLeadPopupOnBackdrop"
+        data-wp-on--cancel="actions.preventPopupCancel"
+        data-wp-on--close="actions.handleLeadPopupClose">
 
     <div class="lead_popup_inner">
 
@@ -14,7 +28,11 @@ if (!defined('ABSPATH')) {
 
             <h2 id="lead_popup_title">Register your interest</h2>
 
-            <button type="button" class="lead_popup_close" aria-label="Close registration form">
+            <button type="button"
+                    class="lead_popup_close"
+                    aria-label="Close registration form"
+                    data-wp-on--click="actions.closeLeadPopup"
+                    data-wp-bind--disabled="context.isSubmitting">
 
                 &times;
 
@@ -22,7 +40,14 @@ if (!defined('ABSPATH')) {
 
         </div>
 
-        <form id="university_lead_form" class="university_lead_form" method="post" action="<?php echo esc_url(admin_url('admin-ajax.php')); ?>">
+        <form id="university_lead_form"
+              class="university_lead_form"
+              method="post"
+              action="<?php echo esc_url(admin_url('admin-ajax.php')); ?>"
+              data-wp-on--submit="actions.submitLeadForm"
+              data-wp-on--input="actions.clearFormMessage"
+              data-wp-bind--hidden="context.isSuccess"
+              data-wp-bind--aria-busy="state.formAriaBusy">
 
             <input type="hidden" name="action" value="university_lead_submit">
 
@@ -49,7 +74,10 @@ if (!defined('ABSPATH')) {
 
                     <label for="level_of_interest">Level of interest <span>*</span></label>
 
-                    <select name="level_of_interest" id="level_of_interest" required>
+                    <select name="level_of_interest"
+                            id="level_of_interest"
+                            data-wp-on--change="actions.loadProgrammes"
+                            required>
 
                         <option value="">Select an option</option>
 
@@ -82,11 +110,15 @@ if (!defined('ABSPATH')) {
 
                     <label for="programme_of_interest">Programme of interest <span>*</span></label>
 
-                    <select name="programme_of_interest" id="programme_of_interest" data-endpoint="<?php echo esc_url(rest_url('wp/v2/program')); ?>" required disabled>
+                    <select name="programme_of_interest"
+                            id="programme_of_interest"
+                            data-endpoint="<?php echo esc_url(rest_url('wp/v2/program')); ?>"
+                            required
+                            disabled>
 
-                    <option value="">Select an option</option>
+                        <option value="">Select an option</option>
 
-                </select>
+                    </select>
 
                 </div>
 
@@ -94,7 +126,16 @@ if (!defined('ABSPATH')) {
 
                     <label for="first_name">First name <span>*</span></label>
 
-                    <input type="text" name="first_name" id="first_name" autocomplete="given-name" maxlength="80" pattern="\p{L}[\p{L}\p{M} .'\-’]*" title="Please enter a valid first name without numbers." required>
+                    <input type="text"
+                           name="first_name"
+                           id="first_name"
+                           autocomplete="given-name"
+                           maxlength="80"
+                           pattern="\p{L}[\p{L}\p{M} .'\-’]*"
+                           title="Please enter a valid first name without numbers."
+                           data-wp-on--input="actions.sanitizeNameInput"
+                           data-wp-on--compositionend="actions.sanitizeNameInput"
+                           required>
 
                 </div>
 
@@ -102,7 +143,16 @@ if (!defined('ABSPATH')) {
 
                     <label for="last_name">Last name <span>*</span></label>
 
-                    <input type="text" name="last_name" id="last_name" autocomplete="family-name" maxlength="80" pattern="\p{L}[\p{L}\p{M} .'\-’]*" title="Please enter a valid last name without numbers." required>
+                    <input type="text"
+                           name="last_name"
+                           id="last_name"
+                           autocomplete="family-name"
+                           maxlength="80"
+                           pattern="\p{L}[\p{L}\p{M} .'\-’]*"
+                           title="Please enter a valid last name without numbers."
+                           data-wp-on--input="actions.sanitizeNameInput"
+                           data-wp-on--compositionend="actions.sanitizeNameInput"
+                           required>
 
                 </div>
 
@@ -110,7 +160,11 @@ if (!defined('ABSPATH')) {
 
                     <label for="lead_country">Country <span>*</span></label>
 
-                    <select name="country" id="lead_country" autocomplete="country-name" required>
+                    <select name="country"
+                            id="lead_country"
+                            autocomplete="country-name"
+                            data-wp-on--change="actions.updateCountryFields"
+                            required>
 
                         <option value="">Select an option</option>
                         <option value="India">India</option>
@@ -141,7 +195,14 @@ if (!defined('ABSPATH')) {
 
                     <label for="lead_phone">Phone number <span>*</span></label>
 
-                    <input type="tel" name="phone" id="lead_phone" autocomplete="tel" maxlength="25" placeholder="+91" required>
+                    <input type="tel"
+                           name="phone"
+                           id="lead_phone"
+                           autocomplete="tel"
+                           maxlength="25"
+                           placeholder="+91"
+                           data-wp-on--input="actions.sanitizePhoneInput"
+                           required>
 
                 </div>
 
@@ -149,7 +210,12 @@ if (!defined('ABSPATH')) {
 
                     <label for="lead_email">Email <span>*</span></label>
 
-                    <input type="email" name="email" id="lead_email" autocomplete="email" maxlength="254" required>
+                    <input type="email"
+                           name="email"
+                           id="lead_email"
+                           autocomplete="email"
+                           maxlength="254"
+                           required>
 
                 </div>
 
@@ -174,11 +240,22 @@ if (!defined('ABSPATH')) {
 
             </div>
 
-            <div class="lead_form_message" role="status" aria-live="polite"></div>
+            <div class="lead_form_message"
+                 role="status"
+                 aria-live="polite"
+                 aria-atomic="true"
+                 data-wp-text="context.formMessage"
+                 data-wp-class--error="state.hasFormError"
+                 data-wp-class--success="state.hasFormSuccess">
+            </div>
 
             <div class="lead_form_button">
 
-                <button type="submit" class="lead_submit_btn" disabled>
+                <button type="submit"
+                        class="lead_submit_btn"
+                        data-wp-bind--disabled="state.isSubmitDisabled"
+                        data-wp-text="state.submitButtonText"
+                        disabled>
 
                     Submit
 
@@ -190,7 +267,13 @@ if (!defined('ABSPATH')) {
 
         <!--------- Thank You Message Start --------->
 
-        <div class="lead_success_message" role="status" aria-live="polite" tabindex="-1" hidden>
+        <div class="lead_success_message"
+             role="status"
+             aria-live="polite"
+             tabindex="-1"
+             data-wp-bind--hidden="!context.isSuccess"
+             data-wp-watch="callbacks.focusLeadSuccess"
+             hidden>
 
             <div class="lead_success_box">
 
