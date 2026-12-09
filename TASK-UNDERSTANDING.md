@@ -48,7 +48,3 @@ Questions: Should lead submissions be stored or emailed? Where should Apply Now 
 Create uat from main, dev from uat, and feature/programs-module from dev. Make small, meaningful commits on the feature branch only. Merge through pull requests: feature → dev → uat → main. Keep logs and node_modules out of Git.
 
 React, routing and filtering may require extra testing. If time is short, I will skip optional bonus features first. The final README will document setup, build, decisions, real tracking samples and any changes to this plan.
-
-## 7. AI declaration
-
-Tool used: ChatGPT (OpenAI). AI assistance was used to review the assessment, understand the Figma screenshot, plan the architecture and draft this document and video script. Further AI use and prompts will be recorded in a separate document for the final submission. Development and testing are planned, not yet completed.
