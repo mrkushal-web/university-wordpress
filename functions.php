@@ -39,7 +39,7 @@ function university_theme_assets() {
         'university-style',
         get_stylesheet_uri(),
         array(),
-        wp_get_theme()->get('Version')
+        filemtime(get_stylesheet_directory() . '/style.css')
     );
 
 }
@@ -60,6 +60,8 @@ require_once get_template_directory() . '/inc/routing.php';
 require_once get_template_directory() . '/inc/lead-handler.php';
 
 require_once get_template_directory() . '/inc/tracking.php';
+
+require_once get_template_directory() . '/inc/programme-filter.php';
 
 /*--------- Theme Includes End ---------*/
 

@@ -1023,3 +1023,83 @@ store('university', {
 });
 
 /*--------- WordPress Interactivity API End ---------*/
+/*--------- Programme Listing Filter Start ---------*/
+let listingRequest = null;
+
+function* changeListing(context, key, pushHistory) {
+    if (!Object.prototype.hasOwnProperty.call(context.filters, key)) return;
+    if (listingRequest) listingRequest.abort();
+    if (key === context.selectedFilter) {
+        listingRequest = null;
+        context.loading = false;
+        context.error = '';
+        return;
+    }
+    const controller = new AbortController();
+    listingRequest = controller;
+    context.loading = true;
+    context.error = '';
+    const timeout = window.setTimeout(() => controller.abort(), 15000);
+    try {
+        const url = new URL(context.endpoint);
+        url.searchParams.set('filter', key);
+        const response = yield fetch(url, { signal: controller.signal, credentials: 'same-origin' });
+        if (!response.ok) throw new Error('Unable to load programmes.');
+        const result = yield response.json();
+        if (listingRequest !== controller || controller.signal.aborted) return;
+        const container = document.getElementById('university_programme_results');
+        if (!container || typeof result.html !== 'string' || !Number.isInteger(result.count)) throw new Error('Invalid response.');
+        if (pushHistory) window.history.pushState(null, '', context.filters[key].url);
+        container.innerHTML = result.html;
+        context.selectedFilter = key;
+        context.count = result.count;
+        document.title = (key === 'all' ? 'Our Programmes' : context.filters[key].label + ' Programmes') + ' – ' + context.siteName;
+    } catch (error) {
+        if (listingRequest !== controller) return;
+        if (!pushHistory) { window.location.reload(); return; }
+        context.error = 'Unable to load programmes. Please select the filter again.';
+    } finally {
+        window.clearTimeout(timeout);
+        if (listingRequest === controller) {
+            listingRequest = null;
+            context.loading = false;
+        }
+    }
+}
+
+store('university-programmes', {
+    state: {
+        get isAll() { return getContext().selectedFilter === 'all'; },
+        get heading() {
+            const c = getContext();
+            return c.selectedFilter === 'all' ? 'Our Programmes' : c.filters[c.selectedFilter].label + ' Programmes';
+        },
+        get breadcrumb() {
+            const c = getContext();
+            return c.selectedFilter === 'all' ? 'Programmes' : c.filters[c.selectedFilter].label;
+        },
+        get isSelected() { const c = getContext(); return c.selectedFilter === c.filterKey; },
+        get filterCurrent() { const c = getContext(); return c.selectedFilter === c.filterKey ? 'page' : null; },
+        get busy() { return getContext().loading ? 'true' : 'false'; },
+        get status() {
+            const c = getContext();
+            return c.loading ? 'Loading programmes...' : c.error || (c.count + (c.count === 1 ? ' programme found.' : ' programmes found.'));
+        }
+    },
+    actions: {
+        selectFilter: withSyncEvent(function* (event) {
+            if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+            event.preventDefault();
+            const c = getContext();
+            yield* changeListing(c, c.filterKey, true);
+        }),
+        *restoreFilter() {
+            const c = getContext();
+            const normalize = url => new URL(url, window.location.href).pathname.replace(/\/+$/, '');
+            const key = Object.keys(c.filters).find(key => normalize(c.filters[key].url) === normalize(window.location.href));
+            if (!key) { window.location.reload(); return; }
+            yield* changeListing(c, key, false);
+        }
+    }
+});
+/*--------- Programme Listing Filter End ---------*/

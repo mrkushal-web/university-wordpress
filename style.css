@@ -2557,3 +2557,48 @@ body.lead_popup_open {
 /*--------- Lead Thank You Responsive End ---------*/
 
 /*--------- Lead Thank You Message End ---------*/
+/*--------- Programme Filter and Shared Card Start ---------*/
+.programme_filters {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+.programme_filter {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 12px 24px;
+    border: 1px solid var(--muted-blue);
+    border-radius: 8px;
+    color: var(--dark-teal);
+    font-weight: 600;
+}
+.programme_filter:hover, .programme_filter.active {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+    color: var(--secondary-color);
+}
+.programme_filter_status, .programme_empty {
+    text-align: center;
+    color: var(--dark-teal);
+    margin: 0 0 24px;
+    min-height: 1.5em;
+}
+.breadcrumb_nav [hidden] { display: none !important; }
+.programme_shared_card .programme_listing_content { padding: 24px; }
+.programme_shared_card h3 {
+    color: var(--primary-color);
+    font-size: 24px;
+    line-height: 1.4;
+    margin: 0 0 16px;
+}
+.programme_shared_card .programme_listing_content p { margin: 0 0 8px; font-size: 16px; }
+@media (max-width: 575px) {
+    .programme_filters { gap: 8px; }
+    .programme_filter { padding: 10px 12px; font-size: 14px; }
+    .programme_shared_card h3 { font-size: 21px; }
+}
+/*--------- Programme Filter and Shared Card End ---------*/
