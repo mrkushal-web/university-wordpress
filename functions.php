@@ -58,3 +58,22 @@ require_once get_template_directory() . '/inc/custom-fields.php';
 require_once get_template_directory() . '/inc/routing.php';
 
 /*--------- Theme Includes End ---------*/
+
+
+/*--------- Frontend JavaScript Start ---------*/
+
+function university_frontend_scripts() {
+
+    wp_enqueue_script(
+        'university-main',
+        get_template_directory_uri() . '/assets/js/main.js',
+        array(),
+        filemtime(get_template_directory() . '/assets/js/main.js'),
+        true
+    );
+
+}
+
+add_action('wp_enqueue_scripts', 'university_frontend_scripts');
+
+/*--------- Frontend JavaScript End ---------*/
