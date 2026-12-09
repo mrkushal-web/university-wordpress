@@ -64,11 +64,11 @@ if (!defined('ABSPATH')) {
 
                 <div class="header_button">
 
-                    <button type="button" class="apply_now_btn">
+                    <a href="#lead_popup" class="apply_now_btn" data-lead-popup="open">
 
                         Apply Now
 
-                    </button>
+                    </a>
 
                 </div>
 

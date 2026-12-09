@@ -57,6 +57,8 @@ require_once get_template_directory() . '/inc/custom-fields.php';
 
 require_once get_template_directory() . '/inc/routing.php';
 
+require_once get_template_directory() . '/inc/lead-handler.php';
+
 /*--------- Theme Includes End ---------*/
 
 

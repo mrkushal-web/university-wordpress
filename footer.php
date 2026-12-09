@@ -128,6 +128,8 @@ if (!defined('ABSPATH')) {
 
 <!--------- Footer Section End --------->
 
+<?php get_template_part('inc/lead-form'); ?>
+
 <?php wp_footer(); ?>
 
 </body>

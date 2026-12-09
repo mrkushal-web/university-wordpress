@@ -753,6 +753,7 @@ button:focus-visible {
     line-height: 1.5;
     text-decoration: underline;
     text-underline-offset: 4px;
+    text-decoration-style: dotted;
     padding: 0 28px;
 }
 
@@ -1928,3 +1929,631 @@ button:focus-visible {
 /*--------- Our Programmes Responsive End ---------*/
 
 /*--------- Our Programmes Section End ---------*/
+
+
+/*--------- Lead Form Popup Start ---------*/
+
+.lead_popup {
+    width: calc(100% - 30px);
+    max-width: 710px;
+    max-height: 90vh;
+    padding: 0;
+    margin: auto;
+    border: none;
+    border-radius: 14px;
+    background-color: #FFFFFF;
+    color: #00374E;
+    font-family: inherit;
+    box-sizing: border-box;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+.lead_popup:not([open]) {
+    display: none;
+}
+
+.lead_popup::backdrop {
+    background-color: rgba(0, 0, 0, 0.55);
+}
+
+.lead_popup [hidden] {
+    display: none;
+}
+
+.lead_popup_inner {
+    width: 100%;
+}
+
+
+/*--------- Lead Popup Header Start ---------*/
+
+.lead_popup_header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 22px 30px;
+    border-bottom: 1px solid #E5E5E5;
+}
+
+.lead_popup_header h2 {
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: #343B39;
+    margin: 0;
+}
+
+.lead_popup_close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: none;
+    background-color: transparent;
+    color: #343B39;
+    font-size: 28px;
+    font-weight: 400;
+    line-height: 1;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.lead_popup_close:hover {
+    color: #B42336;
+}
+
+/*--------- Lead Popup Header End ---------*/
+
+
+/*--------- Lead Form Fields Start ---------*/
+
+.university_lead_form {
+    margin: 0;
+    padding: 0;
+}
+
+.lead_form_grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 16px;
+    row-gap: 26px;
+    padding: 28px 30px;
+}
+
+.lead_field {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.lead_field_full {
+    grid-column: 1 / -1;
+}
+
+.lead_field label {
+    display: block;
+    color: #00374E;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.4;
+    margin-bottom: 8px;
+}
+
+.lead_field label span {
+    color: #B42336;
+}
+
+.lead_field input,
+.lead_field select {
+    display: block;
+    width: 100%;
+    height: 42px;
+    padding: 8px 16px;
+    border: 1px solid #486F80;
+    border-radius: 6px;
+    background-color: #FFFFFF;
+    color: #00374E;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: normal;
+    box-sizing: border-box;
+    outline: none;
+    transition: border-color 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.lead_field input::placeholder {
+    color: #00374E;
+    opacity: 0.8;
+}
+
+.lead_field select {
+    appearance: none;
+    cursor: pointer;
+    padding-right: 38px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2300374E' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 16px center;
+    background-size: 16px;
+}
+
+.lead_field input:focus,
+.lead_field select:focus {
+    border-color: #00374E;
+    box-shadow: 0 0 0 2px rgba(0, 55, 78, 0.18);
+}
+
+/*--------- Lead Form Fields End ---------*/
+
+
+/*--------- Lead Form Notice Start ---------*/
+
+.lead_form_notice {
+    padding: 16px 30px 0;
+    border-top: 1px solid #E5E5E5;
+}
+
+.lead_form_notice p {
+    color: #00374E;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.lead_form_notice a,
+.lead_form_notice span {
+    color: #00374E;
+    text-decoration: underline;
+}
+
+.lead_form_notice a:hover {
+    color: #111D2F;
+}
+
+/*--------- Lead Form Notice End ---------*/
+
+
+/*--------- Lead Submit Button Start ---------*/
+
+.lead_form_button {
+    padding: 16px 30px 22px;
+}
+
+.lead_submit_btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 18px;
+    border: none;
+    border-radius: 50px;
+    background-color: #FBCB3B;
+    color: #00374E;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.4;
+    cursor: pointer;
+    transition: background-color 0.3s ease,
+                color 0.3s ease;
+}
+
+.lead_submit_btn:hover:not(:disabled) {
+    background-color: #00374E;
+    color: #FFFFFF;
+}
+
+.lead_submit_btn:disabled {
+    cursor: not-allowed;
+    opacity: 0.65;
+}
+
+.lead_popup button:focus-visible,
+.lead_popup a:focus-visible {
+    outline: 2px solid #00374E;
+    outline-offset: 3px;
+}
+
+.lead_form_message:not(:empty) {
+    padding: 15px 30px 0;
+    color: #B42336;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+/*--------- Lead Submit Button End ---------*/
+
+
+/*--------- Lead Popup Responsive Start ---------*/
+
+@media (max-width: 767px) {
+
+    .lead_popup {
+        width: calc(100% - 24px);
+        max-height: 90vh;
+        border-radius: 10px;
+    }
+
+    .lead_popup_header {
+        padding: 18px 20px;
+        gap: 10px;
+    }
+
+    .lead_popup_header h2 {
+        font-size: 24px;
+    }
+
+    .lead_form_grid {
+        grid-template-columns: 1fr;
+        row-gap: 18px;
+        padding: 22px 20px;
+    }
+
+    .lead_field label {
+        font-size: 15px;
+    }
+
+    .lead_field input,
+    .lead_field select {
+        height: 44px;
+        font-size: 16px;
+    }
+
+    .lead_form_notice {
+        padding: 16px 20px 0;
+    }
+
+    .lead_form_notice p {
+        font-size: 14px;
+    }
+
+    .lead_form_button {
+        padding: 18px 20px 22px;
+    }
+
+    .lead_form_message:not(:empty) {
+        padding: 12px 20px 0;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .lead_popup * {
+        transition: none;
+    }
+
+}
+
+/*--------- Lead Popup Responsive End ---------*/
+
+/*--------- Lead Popup Scroll Lock Start ---------*/
+
+body.lead_popup_open {
+    overflow: hidden;
+}
+
+/*--------- Lead Popup Scroll Lock End ---------*/
+
+
+/*--------- Lead Form Popup End ---------*/
+
+
+/*--------- Disabled Lead Form Fields Start ---------*/
+
+.lead_field select:disabled {
+    background-color: #F4F6F7;
+    color: #687C85;
+    border-color: #B8C7CD;
+    cursor: not-allowed;
+    opacity: 1;
+}
+
+/*--------- Disabled Lead Form Fields End ---------*/
+
+
+/*--------- Lead Form Validation Start ---------*/
+
+.lead_form_message.error:not(:empty) {
+    color: #B42336;
+    font-weight: 500;
+}
+
+.lead_form_message.success:not(:empty) {
+    color: #198754;
+    font-weight: 500;
+}
+
+.lead_field input:user-invalid,
+.lead_field select:user-invalid {
+    border-color: #B42336;
+}
+
+.lead_submit_btn:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+/*--------- Lead Form Validation End ---------*/
+
+
+/*--------- Lead Form Refinement Start ---------*/
+
+.lead_popup {
+    max-width: 780px;
+    border-radius: 16px;
+    font-family: inherit;
+}
+
+.lead_popup::backdrop {
+    background-color: rgba(0, 0, 0, 0.55);
+}
+
+.lead_popup_header {
+    padding: 24px 32px;
+}
+
+.lead_popup_header h2 {
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: #343B39;
+}
+
+.lead_popup_close {
+    position: relative;
+    font-size: 0;
+    width: 32px;
+    height: 32px;
+}
+
+.lead_popup_close::before,
+.lead_popup_close::after {
+    content: "";
+    position: absolute;
+    width: 20px;
+    height: 1.5px;
+    background-color: currentColor;
+}
+
+.lead_popup_close::before {
+    transform: rotate(45deg);
+}
+
+.lead_popup_close::after {
+    transform: rotate(-45deg);
+}
+
+.lead_form_grid {
+    padding: 30px 32px 32px;
+    column-gap: 16px;
+    row-gap: 30px;
+}
+
+.lead_field label {
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.4;
+    margin-bottom: 9px;
+}
+
+.lead_field input,
+.lead_field select {
+    height: 44px;
+    border: 1.5px solid #4A6E82;
+    border-radius: 7px;
+    font-size: 18px;
+    font-weight: 400;
+    color: #00374E;
+    padding: 8px 18px;
+}
+
+.lead_field select {
+    padding-right: 42px;
+    background-position: right 18px center;
+    background-size: 20px;
+}
+
+.lead_field input::placeholder {
+    color: #00374E;
+    opacity: 1;
+}
+
+.lead_field select:disabled {
+    background-color: #F4F6F7;
+    border-color: #B8C7CD;
+}
+
+.lead_form_notice {
+    padding: 16px 32px 0;
+}
+
+.lead_form_notice p {
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 1.55;
+    color: #00374E;
+}
+
+.lead_form_button {
+    padding: 16px 32px 20px;
+}
+
+.lead_submit_btn {
+    min-height: 44px;
+    padding: 8px 20px;
+    border-radius: 8px;
+    font-size: 18px;
+    font-weight: 400;
+    background-color: #FBCB3B;
+    color: #00374E;
+}
+
+.lead_form_message:not(:empty) {
+    padding: 14px 32px 0;
+}
+
+
+@media (max-width: 767px) {
+
+    .lead_popup {
+        width: calc(100% - 24px);
+        border-radius: 12px;
+    }
+
+    .lead_popup_header {
+        padding: 18px 20px;
+    }
+
+    .lead_popup_header h2 {
+        font-size: 24px;
+    }
+
+    .lead_form_grid {
+        grid-template-columns: 1fr;
+        padding: 22px 20px;
+        row-gap: 20px;
+    }
+
+    .lead_field label {
+        font-size: 16px;
+    }
+
+    .lead_field input,
+    .lead_field select {
+        font-size: 16px;
+        padding-left: 12px;
+    }
+
+    .lead_form_notice {
+        padding: 16px 20px 0;
+    }
+
+    .lead_form_notice p {
+        font-size: 14px;
+    }
+
+    .lead_form_button {
+        padding: 16px 20px 22px;
+    }
+
+    .lead_submit_btn {
+        font-size: 16px;
+    }
+
+    .lead_form_message:not(:empty) {
+        padding: 12px 20px 0;
+    }
+
+}
+
+/*--------- Lead Form Refinement End ---------*/
+
+
+/*--------- Lead Thank You Message Start ---------*/
+
+.lead_success_message {
+    padding: 32px;
+}
+
+.lead_success_message[hidden] {
+    display: none;
+}
+
+.lead_success_message:focus {
+    outline: none;
+}
+
+.lead_success_box {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 16px;
+    border-left: 4px solid #2E7D32;
+    background-color: #2E7D32;
+    color: #FFFFFF;
+    box-sizing: border-box;
+}
+
+.lead_success_icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 24px;
+    height: 28px;
+    color: #FFFFFF;
+}
+
+.lead_success_icon svg {
+    display: block;
+    width: 22px;
+    height: 22px;
+}
+
+.lead_success_content {
+    flex: 1;
+    min-width: 0;
+}
+
+.lead_success_content strong {
+    display: block;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.4;
+    color: #FFFFFF;
+    margin: 0 0 4px;
+}
+
+.lead_success_content p {
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 1.5;
+    color: #FFFFFF;
+    margin: 0;
+}
+
+
+/*--------- Lead Thank You Responsive Start ---------*/
+
+@media (max-width: 767px) {
+
+    .lead_success_message {
+        padding: 20px;
+    }
+
+    .lead_success_box {
+        padding: 16px;
+        gap: 10px;
+    }
+
+    .lead_success_icon {
+        width: 20px;
+        height: 24px;
+    }
+
+    .lead_success_icon svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    .lead_success_content strong {
+        font-size: 16px;
+    }
+
+    .lead_success_content p {
+        font-size: 16px;
+        line-height: 1.6;
+    }
+
+}
+
+/*--------- Lead Thank You Responsive End ---------*/
+
+/*--------- Lead Thank You Message End ---------*/
