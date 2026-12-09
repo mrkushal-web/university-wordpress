@@ -1,65 +1,755 @@
-# University Website – Programs Module
+<div align="center">
 
-A classic WordPress theme for the TPOTS practical assessment. The theme uses PHP templates, a React-based programme editor, the WordPress Interactivity API and a REST-based click tracker. A classic theme was chosen for direct control over the supplied Figma layouts and routing without a page builder or custom plugin.
+# University Website
 
-## Setup
+### WordPress Programs Module
 
-- Use WordPress 6.8 or later (the development environment uses WordPress 7.2), PHP 8.1 or later, a database supported by WordPress, and Apache with `.htaccess` access rules enabled. PHP must meet the requirements in `composer.lock`, including DOM and iconv; mbstring is recommended. Enable the required PHP extensions before installing dependencies.
-- Place this theme in `wp-content/themes/university-theme`. From the theme directory, run `composer install --no-dev --prefer-dist` to install the locked phone-number validation dependency. `vendor/` is not committed or included in the source ZIP.
-- Activate University Theme. Under Settings → Permalinks, select Post name and save. Import the supplied database or WXR sample data. If using WXR, verify attachments, term descriptions, menu assignments and featured images after import; media must also be accessible to the importer. A database export plus the uploads directory is the more reliable option for a local migration.
-- Assign the Primary Menu and Footer Menu under Appearance → Menus. Set the site title and privacy policy as needed. The homepage uses `front-page.php`. The sample programme descriptions, contact details and some navigation/social destinations are demonstration content; replace them with verified information before a public launch.
+A responsive custom WordPress theme featuring a React-powered admin interface, dynamic programme filtering, registration forms and REST API-based click tracking.
 
-## React build
+![WordPress](https://img.shields.io/badge/WordPress-7.2-21759B?style=for-the-badge&logo=wordpress&logoColor=white)
+![PHP](https://img.shields.io/badge/PHP-8.3-777BB4?style=for-the-badge&logo=php&logoColor=white)
+![React](https://img.shields.io/badge/React-Admin_UI-087EA4?style=for-the-badge&logo=react&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-ES6%2B-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
 
-Compiled editor assets in `build/admin/` are committed so the editor works without Node.js on the web server. To regenerate them, use Node.js 22 and npm:
+![Composer](https://img.shields.io/badge/Composer-Dependencies-885630?style=flat-square&logo=composer&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-Responsive-1572B6?style=flat-square&logo=css3&logoColor=white)
+![Git](https://img.shields.io/badge/Git-Version_Control-F05032?style=flat-square&logo=git&logoColor=white)
+![Status](https://img.shields.io/badge/Status-Locally_Tested-2E7D32?style=flat-square)
 
-```sh
+[Overview](#overview) ·
+[Website Preview](#website-preview) ·
+[Features](#features) ·
+[Installation](#installation) ·
+[Architecture](#architecture) ·
+[REST API](#rest-api) ·
+[Click Tracking](#click-tracking) ·
+[Testing](#testing)
+
+</div>
+
+---
+
+## Overview
+
+A custom WordPress theme developed for the TPOTS practical assessment, based on the supplied university website Figma design.
+
+The project focuses on modular architecture, responsive interfaces, native WordPress APIs, maintainable code and secure data handling.
+
+A classic theme was selected to provide direct control over PHP templates, frontend layouts and custom routing without relying on page builders or third-party WordPress plugins.
+
+<div align="center">
+
+| Programmes | Programme Types | Tracking Records |
+| :---: | :---: | :---: |
+| **10** | **2** | **172** |
+| Published | Undergraduate & Postgraduate | Recorded Events |
+
+</div>
+
+## Website Preview
+
+A responsive university website designed to provide a consistent browsing experience across desktop, tablet and mobile devices.
+
+<div align="center">
+
+<table>
+    <tr>
+        <th>Desktop</th>
+        <th>Tablet</th>
+        <th>Mobile</th>
+    </tr>
+    <tr>
+        <td width="50%" valign="top">
+            <a href="screenshots/desktop-homepage.png">
+                <img src="screenshots/desktop-homepage.png" alt="Desktop homepage preview" width="100%">
+            </a>
+        </td>
+        <td width="30%" valign="top">
+            <a href="screenshots/tablet-programmes.png">
+                <img src="screenshots/tablet-programmes.png" alt="Tablet programme listing preview" width="100%">
+            </a>
+        </td>
+        <td width="20%" valign="top">
+            <a href="screenshots/mobile-programme-details.png">
+                <img src="screenshots/mobile-programme-details.png" alt="Mobile programme detail preview" width="100%">
+            </a>
+        </td>
+    </tr>
+    <tr>
+        <td align="center"><sub>Homepage</sub></td>
+        <td align="center"><sub>Programme Listing</sub></td>
+        <td align="center"><sub>Programme Details</sub></td>
+    </tr>
+</table>
+
+<sub>Click any screenshot to view it in full resolution.</sub>
+
+</div>
+
+<details>
+<summary><strong>View WordPress theme preview</strong></summary>
+
+<br>
+
+<div align="center">
+    <img src="screenshot.png" alt="University Theme preview in WordPress" width="800">
+</div>
+
+</details>
+
+---
+
+## Features
+
+| Module | Functionality |
+|---|---|
+| **Custom Theme** | Responsive homepage, header, footer and programme layouts |
+| **Content Management** | Custom post type, hierarchical taxonomy and REST-enabled metadata |
+| **React Admin UI** | Repeatable content sections, media selection and reordering |
+| **Custom Routing** | Programme archive, taxonomy and detail URLs |
+| **Reusable Components** | Shared programme cards and listing templates |
+| **Interactivity API** | Dynamic filtering, mobile navigation, slider and registration popup |
+| **Registration Form** | Frontend and server-side validation, international phone validation and confirmation |
+| **Click Tracking** | Delegated events, REST API validation and protected JSON Lines storage |
+| **Accessibility** | Keyboard navigation, focus states, accessible labels and announcements |
+| **Performance** | Optimized WebP images, compiled assets and minimal frontend dependencies |
+
+## Technology Stack
+
+| Layer | Technology |
+|---|---|
+| CMS | WordPress |
+| Backend | PHP |
+| Admin Interface | React, @wordpress/element |
+| Build Tool | @wordpress/scripts |
+| Frontend | HTML5, CSS3, JavaScript ES6+ |
+| State Management | WordPress Interactivity API |
+| Data Communication | WordPress REST API |
+| Database | MySQL / MariaDB |
+| Dependencies | Composer, npm |
+| Phone Validation | libphonenumber-for-php-lite |
+| Development Environment | XAMPP |
+| Version Control | Git & GitHub |
+
+## Installation
+
+### Requirements
+
+| Dependency | Requirement |
+|---|---|
+| WordPress | 6.8 or later |
+| PHP | 8.1 or later, subject to Composer requirements |
+| Database | MySQL or MariaDB |
+| Web Server | Apache with .htaccess support |
+| Composer | Required for PHP dependencies |
+| Node.js | 22, for rebuilding admin assets |
+| npm | Required for admin build tools |
+
+Development environment: WordPress 7.2, PHP 8.3 and XAMPP.
+
+Required PHP extensions must satisfy `composer.lock`, including DOM and iconv. The mbstring extension is recommended.
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/mrkushal-web/university-wordpress.git university-theme
+```
+
+During development, the latest implementation is available on the `feature/programs-module` branch. Once the integration workflow is complete, the final version will be available on `main`.
+
+Place the theme inside:
+
+```text
+wp-content/themes/university-theme/
+```
+
+### 2. Install PHP dependencies
+
+Run the following command from the theme directory:
+
+```bash
+composer install --no-dev --prefer-dist
+```
+
+### 3. Activate the theme
+
+- Open the WordPress administration dashboard.
+- Navigate to Appearance → Themes.
+- Activate University Theme.
+- Navigate to Settings → Permalinks.
+- Select Post name and save.
+
+### 4. Import sample content
+
+Import the supplied database or WXR export.
+
+Verify the following after importing:
+
+- Published programmes and taxonomy assignments.
+- Featured images and media attachments.
+- Programme metadata and content sections.
+- Primary and Footer menu assignments.
+- Site title and privacy policy configuration.
+
+A database export together with the uploads directory is recommended for a complete local migration.
+
+### 5. Build admin assets
+
+Compiled React assets are included in `build/admin/`.
+
+To regenerate the assets:
+
+```bash
 npm ci
 npm run build
 ```
 
-Use `npm start` during editor development. Frontend modules in `assets/js/` are loaded directly by WordPress and do not require the React build. Keep `node_modules/` and `vendor/` out of Git.
+For development mode:
 
-## Structure
+```bash
+npm start
+```
 
-| Path | Purpose |
+Frontend JavaScript modules are loaded directly by WordPress and do not require the React build process.
+
+---
+
+## Architecture
+
+The theme separates content registration, custom routing, reusable templates, interactive functionality and tracking into dedicated modules.
+
+```mermaid
+flowchart TD
+    A[WordPress Core] --> B[Custom Theme]
+    B --> C[PHP Templates]
+    B --> D[Programs Module]
+    B --> E[React Admin UI]
+    B --> F[Interactivity API]
+    B --> G[Click Tracking]
+
+    D --> H[CPT and Taxonomy]
+    D --> I[REST Meta Fields]
+    D --> J[Custom Routing]
+
+    F --> K[Programme Filtering]
+    F --> L[Registration Form]
+    F --> M[Navigation and Slider]
+
+    G --> N[REST Endpoint]
+    N --> O[Protected JSON Lines Log]
+```
+
+### Folder Structure
+
+<details>
+<summary><strong>View complete theme folder structure</strong></summary>
+
+<br>
+
+```text
+university-theme/
+├── assets/
+│   ├── fonts/
+│   ├── images/
+│   └── js/
+│       ├── interactivity.js
+│       └── tracking.js
+├── build/
+│   └── admin/
+├── inc/
+│   ├── post-types.php
+│   ├── custom-fields.php
+│   ├── routing.php
+│   ├── programme-filter.php
+│   ├── lead-form.php
+│   ├── lead-handler.php
+│   ├── tracking.php
+│   └── tracking-template-hooks.php
+├── screenshots/
+│   ├── desktop-homepage.png
+│   ├── tablet-programmes.png
+│   └── mobile-programme-details.png
+├── src/
+│   └── admin/
+├── template-parts/
+│   ├── programme-card.php
+│   └── programme-listing.php
+├── .gitignore
+├── archive-program.php
+├── composer.json
+├── composer.lock
+├── footer.php
+├── front-page.php
+├── functions.php
+├── header.php
+├── index.php
+├── package.json
+├── package-lock.json
+├── README.md
+├── screenshot.png
+├── single-program.php
+├── style.css
+├── TASK-UNDERSTANDING.md
+└── taxonomy-program-type.php
+```
+
+</details>
+
+### Module Responsibilities
+
+| File / Directory | Responsibility |
 |---|---|
-| `functions.php` | Theme setup, assets and includes |
-| `inc/post-types.php`, `inc/routing.php` | Programme CPT, taxonomy and URL rules |
-| `inc/custom-fields.php`, `src/admin/`, `build/admin/` | REST meta and custom React editor |
-| `template-parts/` | Shared listing and programme card |
-| `inc/programme-filter.php` | Public listing REST endpoint |
-| `assets/js/interactivity.js` | Navigation, slider, form and filters |
-| `inc/lead-form.php`, `inc/lead-handler.php` | Registration form and server-side validation |
-| `inc/tracking.php`, `inc/tracking-template-hooks.php`, `assets/js/tracking.js` | Click payloads, tracking endpoint and log |
+| `functions.php` | Theme initialization, assets and PHP includes |
+| `inc/post-types.php` | Custom post type and taxonomy |
+| `inc/custom-fields.php` | REST-enabled programme metadata |
+| `inc/routing.php` | Custom rewrite rules |
+| `inc/programme-filter.php` | Programme listing endpoint |
+| `inc/lead-form.php` | Registration popup |
+| `inc/lead-handler.php` | Server-side form validation |
+| `inc/tracking.php` | Tracking helper, validation and log storage |
+| `inc/tracking-template-hooks.php` | Tracking attributes for generated links |
+| `src/admin/` | React admin source files |
+| `build/admin/` | Compiled admin assets |
+| `template-parts/` | Reusable programme components |
+| `assets/js/interactivity.js` | Frontend interactive functionality |
+| `assets/js/tracking.js` | Delegated click tracking |
+| `screenshots/` | Responsive website previews |
+| `screenshot.png` | WordPress theme preview |
+| `style.css` | Styling and responsive layouts |
 
-Programme routes: `/programmes/`, `/programmes/undergraduate/`, `/programmes/postgraduate/` and `/programmes/{program-slug}/`. The listing endpoint is `GET /wp-json/programs/v1/listing?filter=all` (or `undergraduate`/`postgraduate`). The filter uses real links, REST-rendered cards and browser history.
+## Programs Module
 
-## Tracking
+### Content Structure
 
-`program_track_attr()` builds the JSON payload. Delegated JavaScript sends clicks to `POST /wp-json/programs/v1/track` using `fetch` with `keepalive`. The route is accessible to anonymous visitors because programme browsing does not require login. A REST nonce, strict payload and path validation, request size limits and an allowlist of fields reduce malformed requests; the nonce is not authentication or a substitute for rate limiting. No form values, cookies, full IP addresses or query strings are recorded by the tracking code.
+| Property | Value |
+|---|---|
+| Custom Post Type | `program` |
+| Post Type Label | Programs |
+| Rewrite Slug | `programmes` |
+| Taxonomy | `program-type` |
+| Taxonomy Type | Hierarchical |
+| Taxonomy Terms | Undergraduate, Postgraduate |
 
-The default log is `wp-content/uploads/logs/data-track.log`. It is created with a deny rule and an `index.php`; confirm HTTP 403 when accessing the file directly. On non-Apache hosting, configure an equivalent server-level deny rule before enabling tracking. Prefer a non-public directory via the `university_tracking_log_path` filter when deploying. Entries are appended as JSON Lines with an exclusive lock. The fixed filename takes precedence over the conflicting daily filename instruction. A 10 MiB default size cap (filter `university_tracking_max_bytes`) prevents indefinite growth; archive the log manually before it reaches capacity. Production deployments should additionally impose server-side request rate limits. Generated logs must remain outside Git and be shared separately.
+### Custom Fields
 
-### Sample tracking records
+| Field | Meta Key | Data Type |
+|---|---|---|
+| Academic Year | `academic_year` | String |
+| Duration | `duration` | String |
+| Content Sections | `content_sections` | Array |
 
-**Submission checklist:** Paste at least 10 genuine JSON Lines records from the final local `data-track.log` here before merging. Do not use fabricated entries. Include cards, filters, breadcrumbs, detail type links, Back to Programmes, Apply Now and Enquire Now.
+Content sections support a title, description and optional image.
 
-## Decisions and limitations
+Metadata is registered using `register_post_meta()` with REST support, sanitization and permission checks.
 
-- The registration form demonstrates client/server validation and the supplied thank-you design; it does not store or email lead submissions. Both detail CTAs reuse that modal. A real application or lead processing system is outside this demonstration. Phone validation checks number structure and type, not ownership or active service. The country/city list is limited to the supplied demo options.
-- REST filtering was implemented as an optional enhancement. The React editor uses WordPress REST meta permissions, the editor's authenticated REST nonce flow and server-side sanitization. Logs are capped rather than automatically rotated.
-- Sample course names, durations, text and contact information are illustrative and not verified university offerings.
-- AI assistance was used in planning, code drafting, debugging, review and content preparation. Submit the separate AI prompts document required by the brief.
+### React Admin Interface
 
-## Git workflow
+The custom programme editor supports:
 
-Development is on `feature/programs-module`, created from `dev` (which branches from `uat`, which branches from `main`). Complete and merge pull requests in this order: feature → dev → uat → main. Do not commit directly to the integration branches. Retain the feature branch and all three merged PRs for review. Add their links and actual merge details here after completion.
+- Adding and removing content sections.
+- Reordering sections.
+- Collapsing and expanding individual sections.
+- WordPress Media Library integration.
+- Academic year and duration management.
+- REST-enabled metadata saving.
+
+### Sample Programmes
+
+| Undergraduate | Postgraduate |
+|---|---|
+| Bachelor of Computer Applications (BCA) | Master of Computer Applications (MCA) |
+| Bachelor of Engineering (B.E.) | Master of Engineering (M.E.) |
+| Bachelor of Business Administration (BBA) | Master of Business Administration (MBA) |
+| Bachelor of Science (B.Sc.) | Master of Science (M.Sc.) |
+| Bachelor of Commerce (B.Com.) | Master of Commerce (M.Com.) |
+
+### Frontend Routes
+
+| Route | Description |
+|---|---|
+| `/programmes/` | All programmes grouped by programme type |
+| `/programmes/undergraduate/` | Undergraduate programmes |
+| `/programmes/postgraduate/` | Postgraduate programmes |
+| `/programmes/{program-slug}/` | Programme detail page |
+
+Custom rewrite rules support the required URL structure, with context-aware page headings and breadcrumbs.
+
+### Reusable Programme Cards
+
+A shared PHP template renders the featured image, programme title, academic year and duration.
+
+| Desktop | Tablet | Mobile |
+| :---: | :---: | :---: |
+| 3 Columns | 2 Columns | 1 Column |
+
+Cards include accessible links, image alternative text, keyboard focus states and tracking attributes.
+
+### Programme Detail Page
+
+Each individual programme page includes:
+
+- Programme title and featured image.
+- Programme type and archive link.
+- Academic year and duration.
+- Main programme content.
+- Dynamic content sections.
+- Apply Now and Enquire Now controls.
+- Back to Programmes navigation.
+- Click tracking integration.
+
+---
+
+## WordPress Interactivity API
+
+The frontend uses the native WordPress Interactivity API without jQuery.
+
+| Component | Functionality |
+|---|---|
+| Navigation | Responsive mobile menu |
+| Hero Slider | Previous, next and pagination controls |
+| Registration Popup | Opening, closing and focus management |
+| Dynamic Fields | Programme, country and city selection |
+| Registration Form | Validation, loading, errors and confirmation |
+| Programme Filtering | REST fetching and dynamic content updates |
+
+Programme filtering updates the URL using `history.pushState()` without requiring a full-page reload.
+
+Browser Back and Forward navigation restores the appropriate filter state. Filter links continue working when JavaScript is disabled.
+
+Loading, empty and error states are included.
+
+## REST API
+
+### Programme Listing
+
+| Method | Endpoint |
+|---|---|
+| `GET` | `/wp-json/programs/v1/listing?filter=all` |
+| `GET` | `/wp-json/programs/v1/listing?filter=undergraduate` |
+| `GET` | `/wp-json/programs/v1/listing?filter=postgraduate` |
+
+The endpoint returns server-rendered programme listing content and programme counts.
+
+### Click Tracking
+
+| Method | Endpoint |
+|---|---|
+| `POST` | `/wp-json/programs/v1/track` |
+
+The tracking endpoint accepts validated JSON click-event payloads from logged-in and anonymous visitors.
+
+## Registration Form
+
+The registration popup includes programme selection, personal information, country and city selection, international phone validation and email validation.
+
+```mermaid
+flowchart LR
+    A[Form Submission] --> B[Frontend Validation]
+    B --> C[AJAX Request]
+    C --> D[Server Validation]
+    D -->|Valid| E[Thank You]
+    D -->|Invalid| F[Error Message]
+    F --> A
+```
+
+Implemented functionality:
+
+- Dynamic programme selection.
+- Automatic international phone country codes.
+- Client-side and server-side validation.
+- International phone validation through Composer.
+- Duplicate submission prevention while a request is in progress.
+- 30-second request timeout.
+- Loading and error states.
+- Thank-you confirmation.
+- Form reset after successful validation.
+
+The registration form demonstrates validation and confirmation functionality.
+
+---
+
+## Click Tracking
+
+The reusable `program_track_attr()` PHP helper generates click-event payloads using `wp_json_encode()` and `esc_attr()`.
+
+A delegated JavaScript listener captures tracked elements and transmits their payloads using the Fetch API with `keepalive: true`.
+
+```mermaid
+flowchart LR
+    A[User Click] --> B[data-track Attribute]
+    B --> C[JavaScript Listener]
+    C --> D[REST API]
+    D --> E[Payload Validation]
+    E --> F[JSON Lines Log]
+```
+
+Tracking does not block normal navigation and supports dynamically rendered programme cards without rebinding listeners.
+
+### Tracked Elements
+
+- Programme cards.
+- Programme filter links.
+- Breadcrumb links.
+- Programme type links.
+- Apply Now and Enquire Now.
+- Back to Programmes.
+- Header and footer navigation.
+- Hero slider controls.
+- Registration form controls.
+
+### Security Controls
+
+| Protection | Implementation |
+|---|---|
+| Request Verification | REST nonce |
+| Payload Validation | Strict JSON structure and allowed fields |
+| Event Validation | Link and button event allowlist |
+| Request Limits | Maximum payload size |
+| Privacy | No form values, cookies, full IP addresses or query strings recorded |
+| File Writing | Exclusive locking with `LOCK_EX` |
+| Directory Protection | `.htaccess` and `index.php` |
+| Log Capacity | Configurable 10 MiB default limit |
+
+The REST nonce provides basic request verification but does not replace authentication or production rate limiting.
+
+### Log Storage
+
+```text
+wp-content/uploads/logs/data-track.log
+```
+
+The log directory and protection files are created automatically.
+
+```text
+uploads/
+└── logs/
+    ├── .htaccess
+    ├── index.php
+    └── data-track.log
+```
+
+Each tracking event is appended as one JSON line with a server-generated timestamp.
+
+The log path and capacity can be customized using the following filters:
+
+| Filter | Purpose |
+|---|---|
+| `university_tracking_log_path` | Customize the log file location |
+| `university_tracking_max_bytes` | Customize the maximum log capacity |
+
+Apache access rules restrict direct access to the log. Other web servers require an equivalent server-level deny rule.
+
+The log should be archived manually before reaching its configured capacity. Additional server-side rate limiting is recommended for production deployment.
+
+Generated logs are excluded from Git and supplied separately.
+
+### Sample Tracking Records
+
+The following 14 records were collected during local development and regression testing.
+
+Original timestamps, page URLs and payloads have been preserved. Timestamps are recorded in UTC.
+
+<details>
+<summary><strong>View 14 recorded JSON Lines events</strong></summary>
+
+<br>
+
+```jsonl
+{"timestamp":"2026-12-09T17:50:15+00:00","page_url":"/university/programmes/bachelor-of-computer-applications-bca/","payload":{"type":"click","event":"link","link":{"label":"programmes"},"content_data":{"sectionName":"breadcrumb","uiComponent":"componentLink"}}}
+{"timestamp":"2026-12-09T17:50:34+00:00","page_url":"/university/programmes/","payload":{"type":"click","event":"link","link":{"label":"social-x"},"content_data":{"sectionName":"footer","uiComponent":"componentLink"}}}
+{"timestamp":"2026-12-09T18:59:22+00:00","page_url":"/university/programmes/bachelor-of-engineering-b-e/","payload":{"type":"click","event":"link","link":{"label":"programme-type-3"},"content_data":{"sectionName":"breadcrumb","uiComponent":"componentLink"}}}
+{"timestamp":"2026-12-09T19:48:29+00:00","page_url":"/university/","payload":{"type":"click","event":"button","button":{"label":"previous-slide"},"content_data":{"sectionName":"homepage-hero","uiComponent":"componentButton"}}}
+{"timestamp":"2026-12-09T19:48:37+00:00","page_url":"/university/","payload":{"type":"click","event":"button","button":{"label":"apply-now"},"content_data":{"sectionName":"header","uiComponent":"componentButton"}}}
+{"timestamp":"2026-12-09T19:48:51+00:00","page_url":"/university/programmes/","payload":{"type":"click","event":"link","link":{"label":"filter-undergraduate"},"content_data":{"sectionName":"programme-listing","uiComponent":"componentLink"}}}
+{"timestamp":"2026-12-09T19:48:54+00:00","page_url":"/university/programmes/undergraduate/","payload":{"type":"click","event":"link","link":{"label":"filter-postgraduate"},"content_data":{"sectionName":"programme-listing","uiComponent":"componentLink"}}}
+{"timestamp":"2026-12-09T19:48:57+00:00","page_url":"/university/programmes/postgraduate/","payload":{"type":"click","event":"link","link":{"label":"programme-25"},"content_data":{"sectionName":"programme-listing","uiComponent":"componentCard"}}}
+{"timestamp":"2026-12-09T19:49:01+00:00","page_url":"/university/programmes/master-of-business-administration-mba/","payload":{"type":"click","event":"link","link":{"label":"apply-now"},"content_data":{"sectionName":"programme-overview","uiComponent":"componentLink"}}}
+{"timestamp":"2026-12-09T19:49:03+00:00","page_url":"/university/programmes/master-of-business-administration-mba/","payload":{"type":"click","event":"button","button":{"label":"open-enquiry-form"},"content_data":{"sectionName":"programme-overview","uiComponent":"componentButton"}}}
+{"timestamp":"2026-12-09T19:49:39+00:00","page_url":"/university/","payload":{"type":"click","event":"button","button":{"label":"close-enquiry-form"},"content_data":{"sectionName":"lead-form","uiComponent":"componentButton"}}}
+{"timestamp":"2026-12-09T19:50:57+00:00","page_url":"/university/programmes/master-of-business-administration-mba/","payload":{"type":"click","event":"link","link":{"label":"back-to-programmes"},"content_data":{"sectionName":"programme-overview","uiComponent":"componentLink"}}}
+{"timestamp":"2026-12-09T19:51:05+00:00","page_url":"/university/programmes/postgraduate/","payload":{"type":"click","event":"link","link":{"label":"filter-all"},"content_data":{"sectionName":"programme-listing","uiComponent":"componentLink"}}}
+{"timestamp":"2026-12-09T19:52:24+00:00","page_url":"/university/","payload":{"type":"click","event":"button","button":{"label":"submit-enquiry-form"},"content_data":{"sectionName":"lead-form","uiComponent":"componentButton"}}}
+```
+
+</details>
+
+> The supplied log contains 172 parseable JSON records, including one initial manual endpoint test. Tracking records represent click events rather than successful registration submissions.
+
+---
+
+## Security, Accessibility & Performance
+
+<details>
+<summary><strong>Security</strong></summary>
+
+<br>
+
+- Nonce verification and REST permission callbacks.
+- Capability checks for programme metadata updates.
+- Server-side validation and input sanitization.
+- Context-appropriate output escaping.
+- Strict tracking payload validation.
+- Protected log storage and file locking.
+- Request size and log capacity restrictions.
+- Programme and taxonomy relationship validation.
+
+</details>
+
+<details>
+<summary><strong>Accessibility</strong></summary>
+
+<br>
+
+- Semantic HTML and accessible form labels.
+- Skip to Content navigation.
+- Keyboard navigation and visible focus states.
+- Image alternative text.
+- Accessible breadcrumbs.
+- Native HTML dialog functionality.
+- Live announcements for interactive states.
+- Reduced-motion support.
+- Responsive layouts.
+
+</details>
+
+<details>
+<summary><strong>Performance</strong></summary>
+
+<br>
+
+- Optimized WebP images.
+- Appropriate image loading priorities.
+- Reusable PHP templates.
+- Compiled React admin assets.
+- Native browser APIs.
+- Removal of unused JavaScript.
+- Delegated click tracking.
+- Asset versioning for cache management.
+
+</details>
+
+## Testing
+
+The optimized theme was tested in the local WordPress development environment.
+
+| Functionality | Status |
+|---|:---:|
+| Responsive homepage and navigation | Passed |
+| Homepage hero slider | Passed |
+| Custom React programme editor | Passed |
+| Programme archive and detail routes | Passed |
+| Dynamic programme filtering | Passed |
+| Browser history navigation | Passed |
+| Registration popup | Passed |
+| Form validation | Passed |
+| International phone validation | Passed |
+| Thank-you confirmation | Passed |
+| Click tracking | Passed |
+| PHP and JavaScript syntax checks | Passed |
+
+Additional isolated PHP and JavaScript checks were reported as passing. These checks complement local WordPress runtime testing rather than replace it.
+
+### Tracking Validation
+
+| Test | Expected HTTP Status |
+|---|:---:|
+| Valid tracking request | `201 Created` |
+| Invalid tracking payload | `400 Bad Request` |
+| Missing nonce | `403 Forbidden` |
+| Direct log file access | `403 Forbidden` |
+
+---
+
+## Git Workflow
+
+The project follows a structured feature-branch development workflow.
+
+### Branch Structure
+
+```mermaid
+flowchart TD
+    A[main] --> B[uat]
+    B --> C[dev]
+    C --> D[feature/programs-module]
+```
+
+### Integration Workflow
+
+```mermaid
+flowchart LR
+    A[feature/programs-module] -->|Pull Request| B[dev]
+    B -->|Pull Request| C[uat]
+    C -->|Pull Request| D[main]
+```
+
+Development changes are organized into incremental feature, fix, documentation and refactoring commits.
+
+The final optimization commit is `95071bd`.
+
+Integration is pending at this documentation revision. Changes reach integration branches through pull requests rather than direct commits.
+
+All four branches and the merged pull request history will be retained for review.
+
+Compiled assets are committed, while `node_modules/`, `vendor/` and generated log files are excluded.
+
+## Decisions & Limitations
+
+- A classic theme provides direct control over custom templates, routing and frontend layouts.
+- REST API-based programme filtering was implemented as an additional enhancement.
+- Both detail-page CTAs reuse the existing registration popup.
+- The registration form demonstrates validation and confirmation without storing or emailing submissions.
+- Phone validation checks number structure and type, not ownership or active service.
+- Country and city options use a limited demonstration dataset.
+- The fixed tracking log filename takes precedence over the conflicting daily filename instruction.
+- Logs use a configurable storage limit instead of automatic daily rotation.
+- Sample programme information, contact details and navigation destinations require verification before production use.
 
 ## Plan vs Actual
 
-The classic theme, React editor and tracking structure followed the initial plan. The frontend module was expanded to cover navigation, the hero slider and the lead form as well as programme filtering. Composer was added for international phone validation. The lead form remains a validation-only demonstration and the tracking log uses the fixed filename specified in the brief.
+The original development plan is available in [TASK-UNDERSTANDING.md](TASK-UNDERSTANDING.md).
 
-## Final checks
+| Planned Approach | Final Implementation |
+|---|---|
+| Classic WordPress theme | Implemented using modular PHP templates |
+| React programme editor | Implemented with repeatable content sections |
+| Custom programme routing | Implemented with context-aware templates |
+| Interactivity API filtering | Extended to navigation, slider and registration form |
+| REST click tracking | Implemented with validation, file protection and storage limits |
+| Responsive Figma implementation | Extended with accessible desktop and mobile layouts |
+| Form validation | Enhanced using international phone validation through Composer |
 
-Before submitting: test the site logged in and logged out; confirm ten published programmes and five per type; test editor add/remove/reorder/collapse/save, all four routes, no-JS filter links, back/forward navigation, loading/error/empty states, keyboard navigation and mobile layout. Verify valid tracking returns 201, invalid payload 400, missing nonce 403, and direct log access 403. Verify normal form validation, timeout and success after installing Composer dependencies. Complete the separate export, log samples, AI prompts document and PR workflow.
+## Final Verification
+
+- [x] Custom WordPress theme
+- [x] Ten published sample programmes
+- [x] React admin interface
+- [x] Custom programme routing
+- [x] Reusable programme cards
+- [x] WordPress Interactivity API
+- [x] Click tracking REST endpoint
+- [x] Protected tracking logs
+- [x] Responsive frontend
+- [x] Code optimization and local testing
+- [x] WordPress theme preview
+- [x] Desktop, tablet and mobile documentation previews
+- [ ] Final compiled asset verification
+- [ ] Database or WXR export
+- [ ] Pull request integration
+
+---
+
+<div align="center">
+
+### Developer
+
+**Kushal Mukherjee**
+
+WordPress Development · Frontend Development · Custom Theme Development
+
+[![GitHub](https://img.shields.io/badge/GitHub-mrkushal--web-181717?style=for-the-badge&logo=github)](https://github.com/mrkushal-web)
+
+---
+
+<sub>University Website — WordPress Programs Module</sub>
+
+</div>
