@@ -1,5 +1,4 @@
 <?php
-
 if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
@@ -7,7 +6,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 /*--------- Programs Post Type Start ---------*/
 
 function university_register_programs() {
-
     register_post_type( 'program', array(
         'labels' => array(
             'name'          => __( 'Programs', 'university-theme' ),
@@ -36,18 +34,14 @@ function university_register_programs() {
             'custom-fields',
         ),
     ) );
-
 }
 
 add_action( 'init', 'university_register_programs' );
-
 /*--------- Programs Post Type End ---------*/
-
 
 /*--------- Program Taxonomy Start ---------*/
 
 function university_register_program_taxonomy() {
-
     register_taxonomy( 'program-type', array( 'program' ), array(
         'labels' => array(
             'name'          => __( 'Program Types', 'university-theme' ),
@@ -67,9 +61,7 @@ function university_register_program_taxonomy() {
             'with_front' => false,
         ),
     ) );
-
 }
 
 add_action( 'init', 'university_register_program_taxonomy', 11 );
-
 /*--------- Program Taxonomy End ---------*/

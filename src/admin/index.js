@@ -9,7 +9,6 @@ import './style.scss';
 /*--------- Program Details Start ---------*/
 
 function ProgramDetails() {
-
     const { postType, meta } = useSelect((select) => ({
         postType: select('core/editor').getCurrentPostType(),
         meta: select('core/editor').getEditedPostAttribute('meta') || {},
@@ -46,7 +45,6 @@ function ProgramDetails() {
     };
 
     const updateSection = (index, key, value) => {
-
         const updated = sections.map((section, i) =>
             i === index
                 ? { ...section, [key]: value }
@@ -54,22 +52,18 @@ function ProgramDetails() {
         );
 
         updateMeta('content_sections', updated);
-
     };
 
     const removeSection = (index) => {
-
         updateMeta(
             'content_sections',
             sections.filter((section, i) => i !== index)
         );
 
         setCollapsed({});
-
     };
 
     const moveSection = (index, direction) => {
-
         const target = index + direction;
 
         if (target < 0 || target >= sections.length) {
@@ -84,16 +78,13 @@ function ProgramDetails() {
         updateMeta('content_sections', updated);
 
         setCollapsed({});
-
     };
 
     const toggleSection = (index) => {
-
         setCollapsed((previous) => ({
             ...previous,
             [index]: !previous[index],
         }));
-
     };
 
     return (
@@ -314,7 +305,6 @@ function ProgramDetails() {
         </PluginDocumentSettingPanel>
 
     );
-
 }
 
 registerPlugin('university-program-details', {

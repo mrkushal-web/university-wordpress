@@ -42,7 +42,7 @@ function university_programme_results($filter) {
             <?php } ?>
             <div class="programme_grid">
                 <?php while ($query->have_posts()) { $query->the_post();
-                    get_template_part('template-parts/programme-card', null, array('post_id' => get_the_ID()));
+                    get_template_part('template-parts/programme-card', null, array('post_id' => get_the_ID(), 'heading_level' => $filter === 'all' ? 3 : 2));
                 } ?>
             </div>
         </section>

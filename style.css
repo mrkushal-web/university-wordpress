@@ -5,9 +5,9 @@ Author URI: https://mrkushal-web.github.io/portfolio/
 Description: Custom university WordPress theme developed for the TPOTS practical assessment.
 Version: 1.0.0
 Text Domain: university-theme
-Requires at least: 6.5
+Requires at least: 6.8
+Requires PHP: 8.1
 */
-
 
 /*--------- Global Variables Start ---------*/
 
@@ -25,7 +25,6 @@ Requires at least: 6.5
 }
 
 /*--------- Global Variables End ---------*/
-
 
 /*--------- Global CSS Start ---------*/
 
@@ -95,7 +94,6 @@ button:focus-visible {
 
 /*--------- Common Layout End ---------*/
 
-
 /*--------- Breadcrumb Section Start ---------*/
 
 .breadcrumb_section {
@@ -125,7 +123,6 @@ button:focus-visible {
 }
 
 /*--------- Breadcrumb Section End ---------*/
-
 
 /*--------- Programmes Section Start ---------*/
 
@@ -242,15 +239,12 @@ button:focus-visible {
 }
 
 @media (max-width: 991px) {
-
     .programme_grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
-
 }
 
 @media (max-width: 575px) {
-
     .programme_grid {
         grid-template-columns: 1fr;
     }
@@ -266,11 +260,9 @@ button:focus-visible {
     .programme_group_heading h2 {
         font-size: 24px;
     }
-
 }
 
 @media (prefers-reduced-motion: reduce) {
-
     .programme_card,
     .programme_image img {
         transition: none;
@@ -280,11 +272,9 @@ button:focus-visible {
     .programme_card:hover .programme_image img {
         transform: none;
     }
-
 }
 
 /*--------- Programmes Section End ---------*/
-
 
 /*--------- Programme Banner Section Start ---------*/
 
@@ -312,7 +302,6 @@ button:focus-visible {
 }
 
 /*--------- Programme Banner Section End ---------*/
-
 
 /*--------- Programme Listing Section Start ---------*/
 
@@ -406,7 +395,6 @@ button:focus-visible {
 }
 
 @media (max-width: 991px) {
-
     .programme_banner {
         padding: 60px 0;
     }
@@ -423,11 +411,9 @@ button:focus-visible {
     .programme_intro p {
         font-size: 16px;
     }
-
 }
 
 @media (max-width: 767px) {
-
     .programme_listing_grid {
         grid-template-columns: 1fr;
         gap: 25px;
@@ -445,11 +431,9 @@ button:focus-visible {
         font-size: 24px;
         margin-bottom: 25px;
     }
-
 }
 
 @media (prefers-reduced-motion: reduce) {
-
     .programme_listing_image img {
         transition: none;
     }
@@ -457,11 +441,9 @@ button:focus-visible {
     .programme_listing_card:hover .programme_listing_image img {
         transform: none;
     }
-
 }
 
 /*--------- Programme Listing Section End ---------*/
-
 
 /*--------- Single Programme Section Start ---------*/
 
@@ -599,7 +581,6 @@ button:focus-visible {
 }
 
 @media (max-width: 767px) {
-
     .single_programme {
         padding: 40px 0;
     }
@@ -618,11 +599,9 @@ button:focus-visible {
     .programme_detail_content h2 {
         font-size: 24px;
     }
-
 }
 
 /*--------- Single Programme Section End ---------*/
-
 
 /*--------- Header Section Start ---------*/
 
@@ -771,11 +750,9 @@ button:focus-visible {
     outline-offset: 4px;
 }
 
-
 /*--------- Header Responsive Start ---------*/
 
 @media (max-width: 1199px) {
-
     .header_navigation,
     .header_menu .primary_menu {
         gap: 22px;
@@ -790,11 +767,9 @@ button:focus-visible {
     .header_logo img {
         width: 165px;
     }
-
 }
 
 @media (max-width: 991px) {
-
     .header_inner {
         padding: 18px 0;
     }
@@ -877,11 +852,9 @@ button:focus-visible {
         font-size: 14px;
         padding: 0 15px;
     }
-
 }
 
 @media (max-width: 575px) {
-
     .header_logo img {
         width: 140px;
     }
@@ -893,85 +866,19 @@ button:focus-visible {
     .header_bottom_inner a {
         font-size: 12px;
     }
-
 }
 
 @media (prefers-reduced-motion: reduce) {
-
     .university_header a,
     .apply_now_btn,
     .mobile_menu_toggle span {
         transition: none;
     }
-
 }
 
 /*--------- Header Responsive End ---------*/
 
-/*--------- Header Navigation Correction Start ---------*/
-
-.header_menu ul {
-    display: flex;
-    align-items: center;
-    gap: 40px;
-    list-style: none;
-    padding: 0;
-    margin: 0;
-}
-
-.header_menu ul li {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-}
-
-.header_menu ul li a {
-    display: block;
-    color: #C3CFD8;
-    font-size: 18px;
-    font-weight: 600;
-    line-height: 1.5;
-    text-decoration: none;
-    white-space: nowrap;
-}
-
-.header_menu ul li a:hover,
-.header_menu ul li.current-menu-item > a {
-    color: var(--primary-color);
-}
-
-@media (max-width: 1199px) {
-
-    .header_menu ul {
-        gap: 22px;
-    }
-
-    .header_menu ul li a {
-        font-size: 15px;
-    }
-
-}
-
-@media (max-width: 991px) {
-
-    .header_menu ul {
-        flex-direction: column;
-        align-items: stretch;
-        gap: 0;
-    }
-
-    .header_menu ul li a {
-        padding: 14px 0;
-        border-bottom: 1px solid rgba(255,255,255,0.1);
-    }
-
-}
-
-/*--------- Header Navigation Correction End ---------*/
-
 /*--------- Header Section End ---------*/
-
-
 
 /*--------- Footer Section Start ---------*/
 
@@ -1138,11 +1045,9 @@ button:focus-visible {
     outline-offset: 5px;
 }
 
-
 /*--------- Footer Responsive Start ---------*/
 
 @media (max-width: 991px) {
-
     .footer_top {
         padding: 40px 0 50px;
     }
@@ -1161,11 +1066,9 @@ button:focus-visible {
         width: 30px;
         height: 30px;
     }
-
 }
 
 @media (max-width: 767px) {
-
     .footer_grid {
         grid-template-columns: 1fr;
         gap: 35px;
@@ -1201,22 +1104,17 @@ button:focus-visible {
     .footer_copyright p {
         font-size: 14px;
     }
-
 }
 
 @media (prefers-reduced-motion: reduce) {
-
     .university_footer a {
         transition: none;
     }
-
 }
 
 /*--------- Footer Responsive End ---------*/
 
 /*--------- Footer Section End ---------*/
-
-
 
 /*--------- Hero Slider Section Start ---------*/
 
@@ -1326,7 +1224,6 @@ button:focus-visible {
     color: var(--mint-green);
 }
 
-
 /*--------- Slider Navigation Arrows Start ---------*/
 
 .hero_arrow {
@@ -1365,7 +1262,6 @@ button:focus-visible {
 }
 
 /*--------- Slider Navigation Arrows End ---------*/
-
 
 /*--------- Slider Pagination Start ---------*/
 
@@ -1423,11 +1319,9 @@ button:focus-visible {
 
 /*--------- Slider Pagination End ---------*/
 
-
 /*--------- Hero Slider Responsive Start ---------*/
 
 @media (max-width: 1199px) {
-
     .hero_content {
         bottom: 65px;
     }
@@ -1449,11 +1343,9 @@ button:focus-visible {
         width: 22px;
         height: 22px;
     }
-
 }
 
 @media (max-width: 767px) {
-
     .hero_slider {
         aspect-ratio: auto;
         min-height: 480px;
@@ -1507,21 +1399,17 @@ button:focus-visible {
         bottom: 20px;
         gap: 10px;
     }
-
 }
 
 @media (prefers-reduced-motion: reduce) {
-
     .hero_slider * {
         transition: none;
     }
-
 }
 
 /*--------- Hero Slider Responsive End ---------*/
 
 /*--------- Hero Slider Section End ---------*/
-
 
 /*--------- Careers and Employability Section Start ---------*/
 
@@ -1613,11 +1501,9 @@ button:focus-visible {
     outline-offset: 4px;
 }
 
-
 /*--------- Careers Responsive Start ---------*/
 
 @media (max-width: 1199px) {
-
     .careers_section {
         padding: 60px 0;
     }
@@ -1634,20 +1520,16 @@ button:focus-visible {
     .careers_btn {
         font-size: 16px;
     }
-
 }
 
 @media (max-width: 991px) {
-
     .careers_grid {
         grid-template-columns: 1.2fr 1fr;
         gap: 25px;
     }
-
 }
 
 @media (max-width: 767px) {
-
     .careers_section {
         padding: 40px 0;
     }
@@ -1687,21 +1569,17 @@ button:focus-visible {
         font-size: 15px;
         padding: 10px 22px;
     }
-
 }
 
 @media (prefers-reduced-motion: reduce) {
-
     .careers_btn {
         transition: none;
     }
-
 }
 
 /*--------- Careers Responsive End ---------*/
 
 /*--------- Careers and Employability Section End ---------*/
-
 
 /*--------- Our Programmes Section Start ---------*/
 
@@ -1838,11 +1716,9 @@ button:focus-visible {
     outline-offset: -2px;
 }
 
-
 /*--------- Our Programmes Responsive Start ---------*/
 
 @media (max-width: 1199px) {
-
     .home_programmes {
         padding: 60px 0;
     }
@@ -1860,11 +1736,9 @@ button:focus-visible {
         font-size: 16px;
         margin-bottom: 25px;
     }
-
 }
 
 @media (max-width: 767px) {
-
     .home_programmes {
         padding: 40px 0;
     }
@@ -1913,23 +1787,19 @@ button:focus-visible {
     .home_programme_link {
         font-size: 15px;
     }
-
 }
 
 @media (prefers-reduced-motion: reduce) {
-
     .home_programme_image img,
     .home_programme_link,
     .home_programme_link span:last-child {
         transition: none;
     }
-
 }
 
 /*--------- Our Programmes Responsive End ---------*/
 
 /*--------- Our Programmes Section End ---------*/
-
 
 /*--------- Lead Form Popup Start ---------*/
 
@@ -1964,7 +1834,6 @@ button:focus-visible {
 .lead_popup_inner {
     width: 100%;
 }
-
 
 /*--------- Lead Popup Header Start ---------*/
 
@@ -2008,7 +1877,6 @@ button:focus-visible {
 }
 
 /*--------- Lead Popup Header End ---------*/
-
 
 /*--------- Lead Form Fields Start ---------*/
 
@@ -2091,7 +1959,6 @@ button:focus-visible {
 
 /*--------- Lead Form Fields End ---------*/
 
-
 /*--------- Lead Form Notice Start ---------*/
 
 .lead_form_notice {
@@ -2118,7 +1985,6 @@ button:focus-visible {
 }
 
 /*--------- Lead Form Notice End ---------*/
-
 
 /*--------- Lead Submit Button Start ---------*/
 
@@ -2169,11 +2035,9 @@ button:focus-visible {
 
 /*--------- Lead Submit Button End ---------*/
 
-
 /*--------- Lead Popup Responsive Start ---------*/
 
 @media (max-width: 767px) {
-
     .lead_popup {
         width: calc(100% - 24px);
         max-height: 90vh;
@@ -2220,15 +2084,12 @@ button:focus-visible {
     .lead_form_message:not(:empty) {
         padding: 12px 20px 0;
     }
-
 }
 
 @media (prefers-reduced-motion: reduce) {
-
     .lead_popup * {
         transition: none;
     }
-
 }
 
 /*--------- Lead Popup Responsive End ---------*/
@@ -2241,9 +2102,7 @@ body.lead_popup_open {
 
 /*--------- Lead Popup Scroll Lock End ---------*/
 
-
 /*--------- Lead Form Popup End ---------*/
-
 
 /*--------- Disabled Lead Form Fields Start ---------*/
 
@@ -2256,7 +2115,6 @@ body.lead_popup_open {
 }
 
 /*--------- Disabled Lead Form Fields End ---------*/
-
 
 /*--------- Lead Form Validation Start ---------*/
 
@@ -2281,7 +2139,6 @@ body.lead_popup_open {
 }
 
 /*--------- Lead Form Validation End ---------*/
-
 
 /*--------- Lead Form Refinement Start ---------*/
 
@@ -2399,9 +2256,7 @@ body.lead_popup_open {
     padding: 14px 32px 0;
 }
 
-
 @media (max-width: 767px) {
-
     .lead_popup {
         width: calc(100% - 24px);
         border-radius: 12px;
@@ -2450,11 +2305,9 @@ body.lead_popup_open {
     .lead_form_message:not(:empty) {
         padding: 12px 20px 0;
     }
-
 }
 
 /*--------- Lead Form Refinement End ---------*/
-
 
 /*--------- Lead Thank You Message Start ---------*/
 
@@ -2519,11 +2372,9 @@ body.lead_popup_open {
     margin: 0;
 }
 
-
 /*--------- Lead Thank You Responsive Start ---------*/
 
 @media (max-width: 767px) {
-
     .lead_success_message {
         padding: 20px;
     }
@@ -2551,7 +2402,6 @@ body.lead_popup_open {
         font-size: 16px;
         line-height: 1.6;
     }
-
 }
 
 /*--------- Lead Thank You Responsive End ---------*/
@@ -2589,20 +2439,20 @@ body.lead_popup_open {
 }
 .breadcrumb_nav [hidden] { display: none !important; }
 .programme_shared_card .programme_listing_content { padding: 24px; }
-.programme_shared_card h3 {
+.programme_shared_card h2, .programme_shared_card h3 {
     color: var(--primary-color);
     font-size: 24px;
     line-height: 1.4;
     margin: 0 0 16px;
 }
+.programme_shared_card h2::after { display: none; }
 .programme_shared_card .programme_listing_content p { margin: 0 0 8px; font-size: 16px; }
 @media (max-width: 575px) {
     .programme_filters { gap: 8px; }
     .programme_filter { padding: 10px 12px; font-size: 14px; }
-    .programme_shared_card h3 { font-size: 21px; }
+    .programme_shared_card h2, .programme_shared_card h3 { font-size: 21px; }
 }
 /*--------- Programme Filter and Shared Card End ---------*/
-
 
 /*--------- Programme CTA Section Start ---------*/
 
@@ -2657,7 +2507,6 @@ body.lead_popup_open {
 }
 
 @media (max-width: 575px) {
-
     .single_programme .programme_cta {
         flex-direction: column;
         align-items: stretch;
@@ -2669,16 +2518,27 @@ body.lead_popup_open {
         width: 100%;
         font-size: 16px;
     }
-
 }
 
 @media (prefers-reduced-motion: reduce) {
-
     .single_programme .programme_cta_apply,
     .single_programme .programme_cta_enquire {
         transition: none;
     }
-
 }
 
 /*--------- Programme CTA Section End ---------*/
+
+/*--------- Keyboard Navigation ---------*/
+.skip_link {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    z-index: 100000;
+    padding: 12px 20px;
+    background: var(--primary-color);
+    color: var(--secondary-color);
+    transform: translateY(-200%);
+}
+.skip_link:focus { transform: none; }
+body.admin-bar .skip_link { top: 48px; }

@@ -30,7 +30,7 @@ $results = university_programme_results($filter);
     </section>
     <!--------- Breadcrumb Section End --------->
     <!--------- Programmes Section Start --------->
-    <main id="main-content" class="programmes_section">
+    <main id="main-content" tabindex="-1" class="programmes_section">
         <div class="container">
             <nav class="programme_filters" aria-label="Filter programmes">
                 <?php foreach ($filters as $slug => $item) { ?>
@@ -40,7 +40,7 @@ $results = university_programme_results($filter);
                         data-track="<?php echo program_track_attr('link', 'filter-' . $slug, 'programme-listing', 'componentLink'); ?>"><?php echo esc_html($item['label']); ?></a>
                 <?php } ?>
             </nav>
-            <p class="programme_filter_status" role="status" aria-live="polite" data-wp-text="state.status"></p>
+            <p class="programme_filter_status" role="status" aria-live="polite" data-wp-text="state.status"><?php echo esc_html(sprintf(_n('%d programme found.', '%d programmes found.', $results['count'], 'university-theme'), $results['count'])); ?></p>
             <div data-wp-bind--aria-busy="state.busy">
                 <div id="university_programme_results" data-wp-ignore><?php echo $results['html']; ?></div>
             </div>
