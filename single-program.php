@@ -27,11 +27,11 @@
 
                 <nav class="single_programme_breadcrumb" aria-label="Breadcrumb">
 
-                    <a href="<?php echo esc_url(home_url('/')); ?>">Home</a>
+                    <a href="<?php echo esc_url(home_url('/')); ?>" data-track="<?php echo program_track_attr('link', 'home', 'breadcrumb', 'componentLink'); ?>">Home</a>
 
                     <span>/</span>
 
-                    <a href="<?php echo esc_url(get_post_type_archive_link('program')); ?>">
+                    <a href="<?php echo esc_url(get_post_type_archive_link('program')); ?>" data-track="<?php echo program_track_attr('link', 'programmes', 'breadcrumb', 'componentLink'); ?>">
                         Programmes
                     </a>
 
@@ -47,7 +47,7 @@
 
                                 <span>/</span>
 
-                                <a href="<?php echo esc_url($term_link); ?>">
+                                <a href="<?php echo esc_url($term_link); ?>" data-track="<?php echo program_track_attr('link', 'programme-type-' . $program_type->term_id, 'breadcrumb', 'componentLink'); ?>">
                                     <?php echo esc_html($program_type->name); ?>
                                 </a>
 
@@ -145,7 +145,7 @@
 
                                     <?php if (!empty($section['description'])) { ?>
 
-                                        <?php echo wp_kses_post(wpautop($section['description'])); ?>
+                                        <?php echo university_track_html_links(wp_kses_post(wpautop($section['description'])), 'programme-overview', 'content-link'); ?>
 
                                     <?php } ?>
 
@@ -160,7 +160,7 @@
                 <?php } ?>
 
 
-                <a class="back_programmes" href="<?php echo esc_url(get_post_type_archive_link('program')); ?>">
+                <a class="back_programmes" href="<?php echo esc_url(get_post_type_archive_link('program')); ?>" data-track="<?php echo program_track_attr('link', 'back-to-programmes', 'programme-overview', 'componentLink'); ?>">
 
                     &larr; Back to Programmes
 

@@ -34,7 +34,7 @@
 
             <div class="container">
 
-                <a class="hero_content_link" href="<?php echo esc_url(get_post_type_archive_link('program')); ?>">
+                <a class="hero_content_link" href="<?php echo esc_url(get_post_type_archive_link('program')); ?>" data-track="<?php echo program_track_attr('link', 'explore-programmes', 'homepage-hero', 'componentLink'); ?>">
 
                     <h1>Join the University of Aberdeen in India</h1>
 
@@ -49,7 +49,7 @@
 
         </div>
 
-        <button type="button" class="hero_arrow hero_prev" aria-label="Previous slide" aria-controls="hero_slides" data-wp-on--click="actions.previousSlide" data-wp-bind--hidden="!context.isSliderReady" hidden>
+        <button type="button" class="hero_arrow hero_prev" aria-label="Previous slide" aria-controls="hero_slides" data-wp-on--click="actions.previousSlide" data-wp-bind--hidden="!context.isSliderReady" hidden data-track="<?php echo program_track_attr('button', 'previous-slide', 'homepage-hero', 'componentButton'); ?>">
 
             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
                 <path d="M15 5L8 12L15 19" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
@@ -57,7 +57,7 @@
 
         </button>
 
-        <button type="button" class="hero_arrow hero_next" aria-label="Next slide" aria-controls="hero_slides" data-wp-on--click="actions.nextSlide" data-wp-bind--hidden="!context.isSliderReady" hidden>
+        <button type="button" class="hero_arrow hero_next" aria-label="Next slide" aria-controls="hero_slides" data-wp-on--click="actions.nextSlide" data-wp-bind--hidden="!context.isSliderReady" hidden data-track="<?php echo program_track_attr('button', 'next-slide', 'homepage-hero', 'componentButton'); ?>">
 
             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
                 <path d="M9 5L16 12L9 19" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
@@ -67,13 +67,13 @@
 
         <div class="hero_pagination" data-wp-bind--hidden="!context.isSliderReady" hidden>
 
-            <button type="button" class="hero_dot active" aria-label="Go to slide 1" aria-current="true" <?php echo wp_interactivity_data_wp_context(array( 'slideIndex'=> 0)); ?> data-wp-on--click="actions.selectSlide" data-wp-class--active="state.isActiveSlide" data-wp-bind--aria-current="state.dotAriaCurrent">
+            <button type="button" class="hero_dot active" aria-label="Go to slide 1" aria-current="true" <?php echo wp_interactivity_data_wp_context(array( 'slideIndex'=> 0)); ?> data-wp-on--click="actions.selectSlide" data-wp-class--active="state.isActiveSlide" data-wp-bind--aria-current="state.dotAriaCurrent" data-track="<?php echo program_track_attr('button', 'slide-1', 'homepage-hero', 'componentButton'); ?>">
             </button>
 
-            <button type="button" class="hero_dot" aria-label="Go to slide 2" <?php echo wp_interactivity_data_wp_context(array( 'slideIndex'=> 1)); ?> data-wp-on--click="actions.selectSlide" data-wp-class--active="state.isActiveSlide" data-wp-bind--aria-current="state.dotAriaCurrent">
+            <button type="button" class="hero_dot" aria-label="Go to slide 2" <?php echo wp_interactivity_data_wp_context(array( 'slideIndex'=> 1)); ?> data-wp-on--click="actions.selectSlide" data-wp-class--active="state.isActiveSlide" data-wp-bind--aria-current="state.dotAriaCurrent" data-track="<?php echo program_track_attr('button', 'slide-2', 'homepage-hero', 'componentButton'); ?>">
             </button>
 
-            <button type="button" class="hero_dot" aria-label="Go to slide 3" <?php echo wp_interactivity_data_wp_context(array( 'slideIndex'=> 2)); ?> data-wp-on--click="actions.selectSlide" data-wp-class--active="state.isActiveSlide" data-wp-bind--aria-current="state.dotAriaCurrent">
+            <button type="button" class="hero_dot" aria-label="Go to slide 3" <?php echo wp_interactivity_data_wp_context(array( 'slideIndex'=> 2)); ?> data-wp-on--click="actions.selectSlide" data-wp-class--active="state.isActiveSlide" data-wp-bind--aria-current="state.dotAriaCurrent" data-track="<?php echo program_track_attr('button', 'slide-3', 'homepage-hero', 'componentButton'); ?>">
             </button>
 
         </div>
@@ -113,7 +113,7 @@
 
                     <div class="careers_button">
 
-                        <a href="<?php echo esc_url(get_post_type_archive_link('program')); ?>" class="careers_btn">
+                        <a href="<?php echo esc_url(get_post_type_archive_link('program')); ?>" class="careers_btn" data-track="<?php echo program_track_attr('link', 'see-more', 'careers-employability', 'componentLink'); ?>">
 
                             See More
 
@@ -175,7 +175,7 @@
 
                         <div class="home_programme_image">
 
-                            <a href="<?php echo esc_url($programme_link); ?>">
+                            <a href="<?php echo esc_url($programme_link); ?>" data-track="<?php echo program_track_attr('link', 'programme-type-' . $programme_slug, 'homepage-programmes', 'componentCard'); ?>">
 
                                 <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/images/' . $programme_slug . '.webp'); ?>" alt="<?php echo esc_attr($programme_type->name . ' Programmes'); ?>" loading="lazy">
 
@@ -187,7 +187,7 @@
 
                             <h3>
 
-                                <a href="<?php echo esc_url($programme_link); ?>">
+                                <a href="<?php echo esc_url($programme_link); ?>" data-track="<?php echo program_track_attr('link', 'programme-type-' . $programme_slug, 'homepage-programmes', 'componentCard'); ?>">
 
                                     <?php echo esc_html($programme_type->name); ?> Programmes
 
@@ -197,7 +197,7 @@
 
                             <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum ante tortor.</p>
 
-                            <a href="<?php echo esc_url($programme_link); ?>" class="home_programme_link" aria-label="<?php echo esc_attr('See more ' . $programme_type->name . ' Programmes'); ?>">
+                            <a href="<?php echo esc_url($programme_link); ?>" class="home_programme_link" aria-label="<?php echo esc_attr('See more ' . $programme_type->name . ' Programmes'); ?>" data-track="<?php echo program_track_attr('link', 'programme-type-' . $programme_slug, 'homepage-programmes', 'componentCard'); ?>">
 
                                 <span>See More</span>
 

@@ -8,7 +8,7 @@
 
         <nav class="breadcrumb_nav" aria-label="Breadcrumb">
 
-            <a href="<?php echo esc_url(home_url('/')); ?>">Home</a>
+            <a href="<?php echo esc_url(home_url('/')); ?>" data-track="<?php echo program_track_attr('link', 'home', 'breadcrumb', 'componentLink'); ?>">Home</a>
 
             <span>/</span>
 
@@ -92,7 +92,7 @@
 
                                     <?php if (has_post_thumbnail()) { ?>
 
-                                        <a href="<?php the_permalink(); ?>" class="programme_image">
+                                        <a href="<?php the_permalink(); ?>" class="programme_image" data-track="<?php echo program_track_attr('link', 'programme-' . get_the_ID(), 'programme-listing', 'componentCard'); ?>">
 
                                             <?php the_post_thumbnail('large'); ?>
 
@@ -104,7 +104,7 @@
 
                                         <h3>
 
-                                            <a href="<?php the_permalink(); ?>">
+                                            <a href="<?php the_permalink(); ?>" data-track="<?php echo program_track_attr('link', 'programme-' . get_the_ID(), 'programme-listing', 'componentCard'); ?>">
                                                 <?php the_title(); ?>
                                             </a>
 
@@ -126,7 +126,7 @@
 
                                         <?php } ?>
 
-                                        <a href="<?php the_permalink(); ?>" class="programme_link">
+                                        <a href="<?php the_permalink(); ?>" class="programme_link" data-track="<?php echo program_track_attr('link', 'programme-' . get_the_ID(), 'programme-listing', 'componentCard'); ?>">
 
                                             View Programme <span aria-hidden="true">&rarr;</span>
 

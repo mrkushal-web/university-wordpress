@@ -23,7 +23,7 @@
 
         <div class="programme_intro">
 
-            <?php echo wp_kses_post(term_description()); ?>
+            <?php echo university_track_html_links(wp_kses_post(term_description()), 'programme-listing', 'content-link'); ?>
 
         </div>
 
@@ -36,7 +36,7 @@
 
                     <article class="programme_listing_card">
 
-                        <a href="<?php the_permalink(); ?>">
+                        <a href="<?php the_permalink(); ?>" data-track="<?php echo program_track_attr('link', 'programme-' . get_the_ID(), 'programme-listing', 'componentCard'); ?>">
 
                             <?php if (has_post_thumbnail()) { ?>
 
@@ -68,7 +68,7 @@
 
             </div>
 
-            <?php the_posts_pagination(); ?>
+            <?php echo university_track_html_links(get_the_posts_pagination(), 'programme-listing', 'pagination'); ?>
 
         <?php } else { ?>
 

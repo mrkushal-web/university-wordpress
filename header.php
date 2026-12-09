@@ -30,7 +30,7 @@ if (!defined('ABSPATH')) {
 
             <div class="header_logo">
 
-                <a href="<?php echo esc_url(home_url('/')); ?>">
+                <a href="<?php echo esc_url(home_url('/')); ?>" data-track="<?php echo program_track_attr('link', 'home-logo', 'header', 'componentLink'); ?>">
 
                     <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/images/logo.png'); ?>" alt="University of Aberdeen Mumbai" width="781" height="321">
 
@@ -38,7 +38,7 @@ if (!defined('ABSPATH')) {
 
             </div>
 
-            <button type="button" class="mobile_menu_toggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="header_navigation" data-wp-on--click="actions.toggleMenu" data-wp-bind--aria-expanded="context.isMenuOpen" data-wp-bind--aria-label="state.menuLabel" data-wp-class--active="context.isMenuOpen">
+            <button type="button" class="mobile_menu_toggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="header_navigation" data-wp-on--click="actions.toggleMenu" data-wp-bind--aria-expanded="context.isMenuOpen" data-wp-bind--aria-label="state.menuLabel" data-wp-class--active="context.isMenuOpen" data-track="<?php echo program_track_attr('button', 'mobile-menu-toggle', 'header', 'componentButton'); ?>">
 
                 <span></span>
                 <span></span>
@@ -64,7 +64,7 @@ if (!defined('ABSPATH')) {
 
                 <div class="header_button">
 
-                    <button type="button" class="apply_now_btn" data-lead-popup="open" data-wp-on--click="actions.openLeadPopup" aria-haspopup="dialog" aria-controls="lead_popup">
+                    <button type="button" class="apply_now_btn" data-lead-popup="open" data-wp-on--click="actions.openLeadPopup" aria-haspopup="dialog" aria-controls="lead_popup" data-track="<?php echo program_track_attr('button', 'apply-now', 'header', 'componentButton'); ?>">
 
                         Apply Now
 
@@ -84,7 +84,7 @@ if (!defined('ABSPATH')) {
 
             <div class="header_bottom_inner">
 
-                <a href="https://www.abdn.ac.uk/" target="_blank" rel="noopener noreferrer">
+                <a href="https://www.abdn.ac.uk/" target="_blank" rel="noopener noreferrer" data-track="<?php echo program_track_attr('link', 'university-aberdeen-uk', 'header', 'componentLink'); ?>">
 
                     University of Aberdeen UK
 

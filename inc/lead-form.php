@@ -32,7 +32,7 @@ if (!defined('ABSPATH')) {
                     class="lead_popup_close"
                     aria-label="Close registration form"
                     data-wp-on--click="actions.closeLeadPopup"
-                    data-wp-bind--disabled="context.isSubmitting">
+                    data-wp-bind--disabled="context.isSubmitting" data-track="<?php echo program_track_attr('button', 'close-enquiry-form', 'lead-form', 'componentButton'); ?>">
 
                 &times;
 
@@ -228,7 +228,7 @@ if (!defined('ABSPATH')) {
 
                     <?php if (get_privacy_policy_url()) { ?>
 
-                        <a href="<?php echo esc_url(get_privacy_policy_url()); ?>">Privacy Policy</a>
+                        <a href="<?php echo esc_url(get_privacy_policy_url()); ?>" data-track="<?php echo program_track_attr('link', 'privacy-policy', 'lead-form', 'componentLink'); ?>">Privacy Policy</a>
 
                     <?php } else { ?>
 
@@ -255,7 +255,7 @@ if (!defined('ABSPATH')) {
                         class="lead_submit_btn"
                         data-wp-bind--disabled="state.isSubmitDisabled"
                         data-wp-text="state.submitButtonText"
-                        disabled>
+                        disabled data-track="<?php echo program_track_attr('button', 'submit-enquiry-form', 'lead-form', 'componentButton'); ?>">
 
                     Submit
 

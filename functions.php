@@ -59,6 +59,8 @@ require_once get_template_directory() . '/inc/routing.php';
 
 require_once get_template_directory() . '/inc/lead-handler.php';
 
+require_once get_template_directory() . '/inc/tracking.php';
+
 /*--------- Theme Includes End ---------*/
 
 
@@ -75,8 +77,6 @@ function university_frontend_scripts() {
     );
 
 }
-
-add_action('wp_enqueue_scripts', 'university_frontend_scripts');
 
 /*--------- Frontend JavaScript End ---------*/
 
@@ -101,3 +101,35 @@ function university_interactivity_scripts() {
 add_action('wp_enqueue_scripts', 'university_interactivity_scripts');
 
 /*--------- WordPress Interactivity API End ---------*/
+
+
+/*--------- Click Tracking JavaScript Start ---------*/
+
+function university_tracking_scripts() {
+
+    if (file_exists(get_template_directory() . '/assets/js/tracking.js')) {
+
+        wp_enqueue_script(
+            'university-tracking',
+            get_template_directory_uri() . '/assets/js/tracking.js',
+            array(),
+            filemtime(get_template_directory() . '/assets/js/tracking.js'),
+            true
+        );
+
+        wp_localize_script(
+            'university-tracking',
+            'universityTracking',
+            array(
+                'endpoint' => esc_url_raw(rest_url('programs/v1/track')),
+                'nonce'    => wp_create_nonce('wp_rest')
+            )
+        );
+
+    }
+
+}
+
+add_action('wp_enqueue_scripts', 'university_tracking_scripts');
+
+/*--------- Click Tracking JavaScript End ---------*/
